@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Ask Sagacious — Your Digital Psychology Mentor</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+:root{
+  --bg:#060C18;
+  --bg2:#080F1E;
+  --surface:#0C1526;
+  --surface2:#101C30;
+  --surface3:#16243C;
+  --surface4:#1C2D48;
+  --border:rgba(0,195,215,0.10);
+  --border2:rgba(0,195,215,0.18);
+  --teal:#00C3D7;
+  --teal2:#00E5FF;
+  --teal-glow:rgba(0,195,215,0.15);
+  --teal-deep:rgba(0,195,215,0.06);
+  --amber:#F0A500;
+  --amber2:#FFB830;
+  --amber-glow:rgba(240,165,0,0.12);
+  --blue-mid:#1A3A6B;
+  --paper:#DCE8F8;
+  --paper2:#B8CDE6;
+  --muted:#4E6A8C;
+  --muted2:#344F6A;
+  --white:#FFFFFF;
+  --danger:#E04B4B;
+  --success:#22C87A;
+  --font-display:'Cormorant Garamond',serif;
+  --font-body:'Plus Jakarta Sans',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+html,body{height:100%;background:var(--bg);color:var(--paper);font-family:var(--font-body);overflow:hidden;font-size:14px;}
+
+/* ── SCREENS ── */
+.screen{position:fixed;inset:0;display:none;flex-direction:column;}
+.screen.active{display:flex;}
+
+/* ════════════════════════════════
+   SPLASH
+════════════════════════════════ */
+#splash{background:var(--bg);align-items:center;justify-content:center;gap:0;}
+.splash-bg{position:absolute;inset:0;overflow:hidden;}
+.splash-bg::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:500px;height:500px;background:radial-gradient(ellipse,rgba(0,195,215,0.07) 0%,transparent 70%);border-radius:50%;}
+.splash-neural{position:absolute;inset:0;opacity:0.4;}
+.splash-content{position:relative;z-index:2;text-align:center;animation:splashReveal 1.2s cubic-bezier(.16,1,.3,1) both;}
+.splash-logo-wrap{position:relative;width:90px;height:90px;margin:0 auto 24px;}
+.splash-logo-ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(0,195,215,0.25);animation:ringExpand 2.5s ease infinite;}
+.splash-logo-ring2{position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(0,195,215,0.1);animation:ringExpand 2.5s ease 0.5s infinite;}
+.splash-logo-inner{width:90px;height:90px;border-radius:50%;background:linear-gradient(145deg,var(--surface2),var(--surface));border:1.5px solid rgba(0,195,215,0.3);display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(0,195,215,0.1);}
+.splash-title{font-family:var(--font-display);font-size:42px;font-weight:700;letter-spacing:-0.5px;color:var(--white);line-height:1;}
+.splash-title span{color:var(--teal);}
+.splash-tagline{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-top:12px;}
+.splash-bar{position:absolute;bottom:48px;left:50%;transform:translateX(-50%);width:140px;height:2px;background:var(--surface3);border-radius:1px;overflow:hidden;}
+.splash-bar-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal2));border-radius:1px;animation:loadBar 1.6s 0.3s ease both;}
+
+/* ════════════════════════════════
+   ONBOARDING
+════════════════════════════════ */
+#onboarding{background:var(--bg);}
+.ob-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 0;flex-shrink:0;}
+.ob-brand{font-family:var(--font-display);font-size:20px;font-weight:600;color:var(--teal);}
+.ob-progress{display:flex;gap:5px;align-items:center;}
+.ob-pip{height:3px;width:18px;border-radius:2px;background:var(--surface3);transition:all .35s cubic-bezier(.16,1,.3,1);}
+.ob-pip.active{width:28px;background:var(--teal);}
+.ob-pip.done{background:rgba(0,195,215,0.3);}
+.ob-scroll{flex:1;overflow-y:auto;padding:28px 24px 8px;-webkit-overflow-scrolling:touch;}
+.ob-scroll::-webkit-scrollbar{display:none;}
+.ob-eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:12px;}
+.ob-heading{font-family:var(--font-display);font-size:32px;font-weight:700;line-height:1.2;margin-bottom:10px;color:var(--white);}
+.ob-heading em{color:var(--teal);font-style:italic;}
+.ob-sub{font-size:13.5px;color:var(--paper2);line-height:1.75;margin-bottom:28px;max-width:340px;}
+.ob-foot{padding:16px 24px 36px;flex-shrink:0;}
+.btn-cta{width:100%;padding:16px;background:linear-gradient(135deg,#007E90,var(--teal));border:none;border-radius:16px;color:var(--bg);font-family:var(--font-body);font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;letter-spacing:.3px;}
+.btn-cta:hover{box-shadow:0 8px 30px rgba(0,195,215,0.25);transform:translateY(-1px);}
+.btn-cta:active{transform:translateY(0);}
+.btn-ghost{width:100%;padding:13px;background:transparent;border:1px solid var(--border);border-radius:16px;color:var(--muted);font-family:var(--font-body);font-size:13.5px;cursor:pointer;margin-top:10px;transition:all .2s;}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal);}
+
+/* Ob option cards */
+.ob-grid{display:flex;flex-direction:column;gap:10px;}
+.ob-card{padding:16px 18px;background:var(--surface);border:1.5px solid var(--border);border-radius:16px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden;}
+.ob-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,195,215,0.06),transparent);opacity:0;transition:opacity .2s;}
+.ob-card:hover::before,.ob-card.sel::before{opacity:1;}
+.ob-card:hover,.ob-card.sel{border-color:var(--teal);background:var(--surface2);}
+.ob-card.sel .ob-card-check{opacity:1;transform:scale(1);}
+.ob-card-check{position:absolute;right:16px;top:50%;transform:translateY(-50%) scale(0);opacity:0;width:20px;height:20px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;transition:all .25s;flex-shrink:0;}
+.ob-card-check svg{width:10px;height:10px;fill:var(--bg);}
+.ob-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;background:var(--surface2);}
+.ob-text .ob-label{font-size:14px;font-weight:600;color:var(--paper);margin-bottom:3px;}
+.ob-text .ob-desc{font-size:12px;color:var(--muted);line-height:1.5;}
+
+/* Profile reveal */
+.profile-reveal{background:linear-gradient(160deg,var(--surface2) 0%,var(--surface) 100%);border:1px solid var(--border2);border-radius:24px;padding:28px 24px;text-align:center;margin-bottom:20px;position:relative;overflow:hidden;}
+.profile-reveal::before{content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;background:radial-gradient(ellipse,rgba(0,195,215,0.08),transparent 70%);border-radius:50%;}
+.pr-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,195,215,0.1);border:1px solid rgba(0,195,215,0.2);border-radius:20px;padding:4px 12px;font-size:11px;color:var(--teal);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;}
+.pr-icon{font-size:62px;margin-bottom:14px;display:block;}
+.pr-name{font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--teal);margin-bottom:10px;}
+.pr-desc{font-size:13px;color:var(--paper2);line-height:1.75;margin-bottom:18px;}
+.pr-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;}
+.pr-chip{background:rgba(0,195,215,0.08);border:1px solid rgba(0,195,215,0.15);border-radius:20px;padding:4px 12px;font-size:11.5px;color:var(--teal2);font-weight:500;}
+
+/* Mode cards */
+.mode-grid{display:flex;flex-direction:column;gap:10px;}
+.mode-opt{padding:18px 20px;background:var(--surface);border:1.5px solid var(--border);border-radius:16px;cursor:pointer;transition:all .2s;position:relative;}
+.mode-opt:hover,.mode-opt.sel{border-color:var(--teal);background:var(--surface2);}
+.mode-opt::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:transparent;border-radius:16px 16px 0 0;transition:background .2s;}
+.mode-opt.sel::after{background:linear-gradient(90deg,var(--teal),var(--teal2));}
+.mode-opt-row{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
+.mode-emoji{font-size:22px;}
+.mode-name{font-size:15px;font-weight:600;color:var(--white);}
+.mode-detail{font-size:12px;color:var(--muted);line-height:1.6;padding-left:34px;}
+.rec-tag{background:rgba(240,165,0,0.12);border:1px solid rgba(240,165,0,0.25);border-radius:20px;padding:2px 8px;font-size:10px;color:var(--amber);font-weight:600;margin-left:auto;}
+
+/* ════════════════════════════════
+   MAIN APP
+════════════════════════════════ */
+#app{background:var(--bg);flex-direction:column;}
+.app-body{flex:1;overflow:hidden;display:flex;flex-direction:column;}
+.tab-panel{flex:1;display:none;flex-direction:column;overflow:hidden;}
+.tab-panel.active{display:flex;}
+
+/* Bottom nav */
+.bottom-nav{display:flex;background:var(--surface);border-top:1px solid var(--border);flex-shrink:0;padding-bottom:env(safe-area-inset-bottom);}
+.bn-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 4px 8px;border:none;background:transparent;cursor:pointer;color:var(--muted);transition:color .2s;gap:4px;position:relative;}
+.bn-btn.active{color:var(--teal);}
+.bn-btn.active::before{content:'';position:absolute;top:0;left:20%;right:20%;height:2px;background:linear-gradient(90deg,var(--teal),var(--teal2));border-radius:0 0 3px 3px;}
+.bn-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;}
+.bn-label{font-size:10px;font-weight:500;}
+
+/* ════════════════════════════════
+   HOME TAB
+════════════════════════════════ */
+#tab-home{overflow-y:auto;-webkit-overflow-scrolling:touch;}
+#tab-home::-webkit-scrollbar{display:none;}
+.home-header{padding:24px 20px 16px;background:linear-gradient(180deg,rgba(0,195,215,0.04) 0%,transparent 100%);}
+.home-greeting{font-size:12px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;}
+.home-title{font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--white);line-height:1.2;}
+.home-title em{color:var(--teal);font-style:italic;}
+.home-ask-bar{margin:0 20px 20px;background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:all .2s;}
+.home-ask-bar:hover{border-color:var(--teal);background:var(--surface2);}
+.home-ask-icon{width:32px;height:32px;border-radius:8px;background:rgba(0,195,215,0.1);display:flex;align-items:center;justify-content:center;font-size:16px;}
+.home-ask-text{flex:1;font-size:13.5px;color:var(--muted);}
+.home-ask-arrow{color:var(--teal);font-size:18px;opacity:0.6;}
+
+.home-section{padding:0 20px;margin-bottom:22px;}
+.hs-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.hs-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--muted);}
+.hs-more{font-size:11px;color:var(--teal);cursor:pointer;}
+
+.insight-banner{background:linear-gradient(135deg,var(--surface2) 0%,rgba(0,195,215,0.06) 100%);border:1px solid var(--border2);border-radius:18px;padding:18px;cursor:pointer;position:relative;overflow:hidden;}
+.insight-banner::after{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:radial-gradient(ellipse,rgba(0,195,215,0.1),transparent 70%);}
+.ib-cat{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--teal);margin-bottom:8px;}
+.ib-title{font-family:var(--font-display);font-size:18px;font-weight:600;color:var(--white);margin-bottom:8px;line-height:1.35;}
+.ib-preview{font-size:12.5px;color:var(--paper2);line-height:1.7;margin-bottom:12px;}
+.ib-cta{font-size:11.5px;color:var(--teal);font-weight:600;}
+
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.tool-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+.tool-card:hover{border-color:var(--teal);transform:translateY(-1px);}
+.tool-card:active{transform:translateY(0);}
+.tc-icon{font-size:24px;margin-bottom:10px;}
+.tc-name{font-size:13px;font-weight:600;color:var(--paper);margin-bottom:3px;}
+.tc-desc{font-size:11px;color:var(--muted);line-height:1.5;}
+.tc-glow{position:absolute;top:-20px;right:-20px;width:70px;height:70px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,195,215,0.06),transparent);pointer-events:none;}
+
+.journey-thumb{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.journey-thumb:hover{border-color:var(--teal);}
+.jt-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.jt-info{flex:1;min-width:0;}
+.jt-name{font-size:13.5px;font-weight:600;color:var(--paper);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.jt-prog{height:3px;background:var(--surface3);border-radius:2px;overflow:hidden;margin-top:4px;}
+.jt-prog-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal2));border-radius:2px;}
+.jt-pct{font-size:10.5px;color:var(--muted);}
+
+/* ════════════════════════════════
+   CHAT TAB
+════════════════════════════════ */
+.chat-top{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.chat-top-left{display:flex;flex-direction:column;}
+.chat-brand{font-family:var(--font-display);font-size:19px;font-weight:700;color:var(--white);}
+.chat-brand span{color:var(--teal);}
+.chat-mode-tag{font-size:10.5px;color:var(--teal);font-weight:600;letter-spacing:.5px;margin-top:1px;}
+.chat-top-actions{display:flex;gap:6px;}
+.icon-btn{width:34px;height:34px;border-radius:9px;border:1px solid var(--border);background:transparent;cursor:pointer;color:var(--muted);display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.icon-btn:hover{border-color:var(--teal);color:var(--teal);}
+.icon-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;}
+
+.chat-feed{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px;-webkit-overflow-scrolling:touch;}
+.chat-feed::-webkit-scrollbar{width:2px;}
+.chat-feed::-webkit-scrollbar-thumb{background:rgba(0,195,215,0.1);border-radius:1px;}
+
+.chat-welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:24px 16px;min-height:100%;}
+.cw-orb{width:72px;height:72px;border-radius:50%;background:linear-gradient(145deg,rgba(0,195,215,0.15),rgba(0,195,215,0.05));border:1.5px solid rgba(0,195,215,0.25);display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:4px;}
+.cw-orb-ring{position:absolute;inset:-10px;border-radius:50%;border:1px solid rgba(0,195,215,0.12);animation:ringExpand 3s ease infinite;}
+.cw-orb-ring2{position:absolute;inset:-22px;border-radius:50%;border:1px solid rgba(0,195,215,0.06);animation:ringExpand 3s ease .6s infinite;}
+.cw-title{font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--white);line-height:1.3;}
+.cw-title em{color:var(--teal);font-style:italic;}
+.cw-sub{font-size:13px;color:var(--paper2);line-height:1.7;max-width:300px;}
+.cw-prompts{display:flex;flex-direction:column;gap:7px;width:100%;max-width:360px;margin-top:4px;}
+.cw-chip{padding:11px 15px;background:var(--surface);border:1px solid var(--border);border-radius:11px;cursor:pointer;font-size:12.5px;color:rgba(220,232,248,0.65);text-align:left;transition:all .15s;line-height:1.5;}
+.cw-chip:hover{border-color:var(--teal);color:var(--paper);background:var(--teal-glow);}
+
+/* Message bubbles */
+.msg{display:flex;gap:9px;animation:msgSlide .25s ease both;}
+.msg.user-msg{flex-direction:row-reverse;}
+.msg-av{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:2px;}
+.msg-av.ai{background:linear-gradient(145deg,#005060,#003840);border:1px solid rgba(0,195,215,0.25);}
+.msg-av.usr{background:var(--surface2);border:1px solid var(--border);}
+.msg-content{max-width:78%;display:flex;flex-direction:column;gap:2px;}
+.user-msg .msg-content{align-items:flex-end;}
+.bubble{padding:10px 14px;border-radius:14px;font-size:13.5px;line-height:1.78;word-break:break-word;}
+.ai-bubble{background:var(--surface);border:1px solid var(--border);border-top-left-radius:3px;}
+.user-bubble{background:linear-gradient(145deg,#003848,#002432);border:1px solid rgba(0,195,215,0.15);border-top-right-radius:3px;}
+.bubble b,.bubble strong{color:var(--teal2);font-weight:600;}
+.bubble em,.bubble i{color:var(--amber);font-style:italic;}
+.msg-time{font-size:10px;color:var(--muted2);padding:0 3px;}
+
+/* 3-layer insight card */
+.layer-card{margin-top:10px;border-radius:12px;overflow:hidden;border:1px solid rgba(0,195,215,0.12);}
+.lc-row{padding:10px 13px;border-bottom:1px solid rgba(0,195,215,0.08);}
+.lc-row:last-child{border-bottom:none;}
+.lc-head{display:flex;align-items:center;gap:7px;margin-bottom:5px;}
+.lc-num{width:19px;height:19px;border-radius:5px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.lc-num.n1{background:rgba(78,106,140,0.2);color:var(--muted);}
+.lc-num.n2{background:rgba(0,195,215,0.15);color:var(--teal);}
+.lc-num.n3{background:rgba(240,165,0,0.15);color:var(--amber);}
+.lc-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;}
+.lc-tag.t1{color:var(--muted);}
+.lc-tag.t2{color:var(--teal);}
+.lc-tag.t3{color:var(--amber);}
+.lc-text{font-size:12.5px;line-height:1.68;color:var(--paper);}
+
+/* Typing indicator */
+.typing-msg{display:flex;gap:9px;}
+.typing-bub{background:var(--surface);border:1px solid var(--border);border-radius:14px;border-top-left-radius:3px;padding:12px 16px;display:flex;align-items:center;gap:4px;}
+.td{width:5px;height:5px;border-radius:50%;background:var(--teal);opacity:.4;animation:tdBounce 1.2s ease infinite;}
+.td:nth-child(2){animation-delay:.15s;}
+.td:nth-child(3){animation-delay:.3s;}
+
+/* Voice & input */
+.chat-input-area{padding:8px 14px 18px;border-top:1px solid var(--border);flex-shrink:0;}
+.mode-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.mode-indicator{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--teal);font-weight:600;}
+.mode-dot{width:5px;height:5px;border-radius:50%;background:var(--teal);}
+.mode-change-btn{font-size:10.5px;color:var(--muted);cursor:pointer;padding:3px 8px;border:1px solid var(--border);border-radius:6px;background:transparent;transition:all .15s;}
+.mode-change-btn:hover{color:var(--teal);border-color:var(--teal);}
+.input-row{display:flex;gap:8px;align-items:flex-end;}
+.chat-ta{flex:1;background:var(--surface);border:1.5px solid var(--border);border-radius:13px;padding:10px 13px;color:var(--paper);font-family:var(--font-body);font-size:13.5px;resize:none;outline:none;min-height:42px;max-height:100px;line-height:1.6;transition:border-color .2s;scrollbar-width:none;}
+.chat-ta::-webkit-scrollbar{display:none;}
+.chat-ta:focus{border-color:rgba(0,195,215,0.35);}
+.chat-ta::placeholder{color:var(--muted2);}
+.send-btn{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#006B80,var(--teal));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;}
+.send-btn:hover{box-shadow:0 4px 18px rgba(0,195,215,0.3);transform:scale(1.05);}
+.send-btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none;}
+.send-btn svg{width:15px;height:15px;fill:var(--bg);}
+.mic-btn{width:42px;height:42px;border-radius:11px;background:var(--surface);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted);transition:all .15s;}
+.mic-btn:hover{border-color:var(--teal);color:var(--teal);}
+.mic-btn.recording{background:rgba(224,75,75,0.15);border-color:var(--danger);color:var(--danger);animation:pulse 1s ease infinite;}
+.mic-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;}
+
+/* ════════════════════════════════
+   TOOLS TAB
+════════════════════════════════ */
+.tools-scroll{flex:1;overflow-y:auto;padding:20px;-webkit-overflow-scrolling:touch;}
+.tools-scroll::-webkit-scrollbar{display:none;}
+.tools-tab-header{margin-bottom:20px;}
+.tth-title{font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--white);margin-bottom:4px;}
+.tth-sub{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* Tool sub-tabs */
+.sub-tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;}
+.sub-tab{padding:7px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font-body);transition:all .15s;}
+.sub-tab.active{background:var(--teal-glow);border-color:var(--teal);color:var(--teal);}
+
+/* Decoder */
+.decoder-panel{display:flex;flex-direction:column;gap:14px;}
+.decoder-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--teal);margin-bottom:8px;}
+.decoder-ta{width:100%;background:var(--surface2);border:1.5px solid var(--border);border-radius:14px;padding:13px 15px;color:var(--paper);font-family:var(--font-body);font-size:13px;line-height:1.65;resize:none;outline:none;min-height:100px;transition:border-color .2s;}
+.decoder-ta:focus{border-color:rgba(0,195,215,0.35);}
+.decoder-ta::placeholder{color:var(--muted2);}
+.decode-btn{width:100%;padding:14px;background:linear-gradient(135deg,#006B80,var(--teal));border:none;border-radius:14px;color:var(--bg);font-family:var(--font-body);font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;}
+.decode-btn:hover{box-shadow:0 6px 24px rgba(0,195,215,0.25);}
+.decode-btn svg{width:16px;height:16px;fill:var(--bg);}
+.decoder-result{border-radius:16px;overflow:hidden;border:1px solid var(--border);animation:fadeUp .35s ease both;}
+.dr-layer{padding:15px 17px;border-bottom:1px solid rgba(0,195,215,0.07);}
+.dr-layer:last-child{border-bottom:none;}
+.dr-layer-title{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.dr-num{width:21px;height:21px;border-radius:6px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.dr-num.n1{background:rgba(78,106,140,0.2);color:var(--muted);}
+.dr-num.n2{background:rgba(0,195,215,0.15);color:var(--teal);}
+.dr-num.n3{background:rgba(240,165,0,0.15);color:var(--amber);}
+.dr-lname{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;}
+.n1+.dr-lname{color:var(--muted);}
+.n2+.dr-lname{color:var(--teal);}
+.n3+.dr-lname{color:var(--amber);}
+.dr-text{font-size:13px;line-height:1.72;color:var(--paper);}
+.decoder-examples{display:flex;flex-direction:column;gap:8px;}
+.dec-ex{padding:13px 15px;background:var(--surface);border:1px solid var(--border);border-radius:13px;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:12px;}
+.dec-ex:hover{border-color:var(--teal);background:var(--surface2);}
+.dec-ex-icon{font-size:20px;}
+.dec-ex-text .elab{font-size:13px;font-weight:600;color:var(--paper);margin-bottom:2px;}
+.dec-ex-text .edesc{font-size:11.5px;color:var(--muted);}
+
+/* Simulation panel */
+.sim-panel{display:flex;flex-direction:column;gap:12px;}
+.sim-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:17px;cursor:pointer;transition:all .2s;}
+.sim-card:hover{border-color:var(--teal);transform:translateY(-1px);}
+.sc-head{display:flex;align-items:center;gap:11px;margin-bottom:8px;}
+.sc-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;}
+.sc-title{font-size:14px;font-weight:600;color:var(--white);}
+.sc-cat{font-size:11px;color:var(--teal);font-weight:500;margin-top:2px;}
+.sc-desc{font-size:12.5px;color:var(--muted);line-height:1.6;}
+.difficulty-tag{display:inline-flex;align-items:center;gap:4px;background:rgba(0,195,215,0.08);border:1px solid rgba(0,195,215,0.15);border-radius:12px;padding:3px 9px;font-size:10.5px;color:var(--teal2);font-weight:500;margin-top:8px;}
+
+/* Active simulation */
+.sim-active{display:flex;flex-direction:column;height:100%;overflow:hidden;}
+.sim-topbar{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.sim-back{border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:18px;padding:2px 6px;}
+.sim-turn-label{font-size:11px;color:var(--muted);font-weight:600;}
+.sim-score-bar{flex:1;display:flex;align-items:center;gap:8px;}
+.sim-score-num{font-family:var(--font-mono);font-size:13px;color:var(--teal);font-weight:600;}
+.sim-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;}
+.sim-msgs::-webkit-scrollbar{display:none;}
+.sim-opts{padding:12px 14px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:7px;}
+.sim-opt-btn{width:100%;padding:12px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:12px;color:var(--paper);font-family:var(--font-body);font-size:12.5px;cursor:pointer;text-align:left;transition:all .15s;}
+.sim-opt-btn:hover{border-color:var(--teal);background:var(--surface2);}
+.sim-result-card{background:var(--surface2);border:1px solid rgba(0,195,215,0.2);border-radius:16px;padding:18px;text-align:center;}
+.sim-score-big{font-family:var(--font-display);font-size:48px;font-weight:700;color:var(--teal);}
+.sim-score-label{font-size:12px;color:var(--muted);margin-bottom:12px;}
+.sim-feedback{font-size:13px;color:var(--paper2);line-height:1.7;text-align:left;background:var(--surface);border-radius:11px;padding:12px 14px;margin-top:10px;}
+
+/* Quiz panel */
+.quiz-panel{padding:0;}
+.quiz-intro-view{text-align:center;padding:32px 20px;}
+.qi-icon{font-size:56px;margin-bottom:16px;}
+.qi-title{font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--white);margin-bottom:10px;}
+.qi-desc{font-size:13px;color:var(--paper2);line-height:1.75;max-width:280px;margin:0 auto 28px;}
+.quiz-start-btn{padding:14px 36px;background:linear-gradient(135deg,#006B80,var(--teal));border:none;border-radius:14px;color:var(--bg);font-family:var(--font-body);font-size:14px;font-weight:700;cursor:pointer;}
+.quiz-active-view{display:flex;flex-direction:column;gap:16px;padding:0;}
+.qz-prog-bar{height:3px;background:var(--surface2);border-radius:2px;overflow:hidden;}
+.qz-prog-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal2));transition:width .4s ease;}
+.qz-meta{font-size:11px;color:var(--muted);font-weight:600;}
+.qz-q{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--white);line-height:1.35;}
+.qz-opts{display:flex;flex-direction:column;gap:8px;}
+.qz-opt{padding:13px 15px;background:var(--surface);border:1.5px solid var(--border);border-radius:13px;cursor:pointer;font-size:13px;color:var(--paper);transition:all .15s;text-align:left;}
+.qz-opt:hover,.qz-opt.sel{background:var(--teal-glow);border-color:var(--teal);}
+.quiz-result-view{text-align:center;padding:24px 0;animation:fadeUp .4s ease both;}
+.qrv-icon{font-size:64px;margin-bottom:16px;}
+.qrv-badge{display:inline-block;background:rgba(0,195,215,0.1);border:1px solid rgba(0,195,215,0.2);border-radius:20px;padding:4px 14px;font-size:11px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+.qrv-name{font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--teal);margin-bottom:10px;}
+.qrv-desc{font-size:13px;color:var(--paper2);line-height:1.75;margin-bottom:20px;}
+.qrv-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:24px;}
+.qrv-chip{background:rgba(0,195,215,0.08);border:1px solid rgba(0,195,215,0.15);border-radius:20px;padding:4px 12px;font-size:11.5px;color:var(--teal2);}
+.qrv-btns{display:flex;gap:9px;justify-content:center;}
+.qrv-btn{padding:12px 20px;border-radius:12px;font-family:var(--font-body);font-size:13px;font-weight:600;cursor:pointer;}
+.qrv-btn-p{background:linear-gradient(135deg,#006B80,var(--teal));border:none;color:var(--bg);}
+.qrv-btn-s{background:transparent;border:1px solid var(--border);color:var(--muted);}
+
+/* ════════════════════════════════
+   LIBRARY TAB
+════════════════════════════════ */
+.library-scroll{flex:1;overflow-y:auto;padding:20px;-webkit-overflow-scrolling:touch;}
+.library-scroll::-webkit-scrollbar{display:none;}
+.lib-search{position:relative;margin-bottom:18px;}
+.lib-search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);}
+.lib-search-icon svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;}
+.lib-inp{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:13px;padding:10px 13px 10px 38px;color:var(--paper);font-family:var(--font-body);font-size:13px;outline:none;transition:border-color .2s;}
+.lib-inp:focus{border-color:rgba(0,195,215,0.35);}
+.lib-inp::placeholder{color:var(--muted2);}
+.lib-cards{display:flex;flex-direction:column;gap:12px;}
+.lib-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;transition:all .2s;}
+.lib-card:hover{border-color:rgba(0,195,215,0.25);transform:translateY(-1px);}
+.lib-card-top{padding:16px 17px 12px;display:flex;align-items:flex-start;gap:12px;}
+.lct-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.lct-meta{flex:1;}
+.lct-cat{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--teal);margin-bottom:4px;}
+.lct-title{font-size:14px;font-weight:600;color:var(--white);line-height:1.35;}
+.lib-card-body{padding:0 17px 16px;}
+.lcb-preview{font-size:12.5px;color:var(--muted);line-height:1.7;margin-bottom:8px;}
+.lcb-tags{display:flex;gap:5px;flex-wrap:wrap;}
+.lcb-tag{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:3px 9px;font-size:10.5px;color:var(--muted);}
+.easter-egg{background:rgba(240,165,0,0.05);border:1px solid rgba(240,165,0,0.15);border-radius:13px;padding:13px 14px;margin-top:16px;display:flex;align-items:flex-start;gap:10px;}
+.ee-icon{font-size:18px;flex-shrink:0;margin-top:1px;}
+.ee-text{font-size:12px;color:rgba(240,165,0,0.8);line-height:1.65;}
+.ee-link{color:var(--amber);text-decoration:none;font-weight:600;}
+
+/* ════════════════════════════════
+   PROFILE TAB
+════════════════════════════════ */
+.profile-scroll{flex:1;overflow-y:auto;padding:20px;-webkit-overflow-scrolling:touch;}
+.profile-scroll::-webkit-scrollbar{display:none;}
+.pf-hero{background:linear-gradient(145deg,var(--surface2),var(--surface));border:1px solid var(--border2);border-radius:22px;padding:24px;text-align:center;margin-bottom:18px;position:relative;overflow:hidden;}
+.pf-hero::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;background:radial-gradient(ellipse,rgba(0,195,215,0.08),transparent);border-radius:50%;}
+.pf-avatar{font-size:52px;margin-bottom:10px;display:block;}
+.pf-profile-name{font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--teal);margin-bottom:6px;}
+.pf-chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;}
+.pf-chip{background:rgba(0,195,215,0.08);border:1px solid rgba(0,195,215,0.15);border-radius:15px;padding:3px 10px;font-size:11px;color:var(--teal2);}
+
+.pf-section{margin-bottom:16px;}
+.pf-section-title{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:10px;}
+.pf-row{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;cursor:pointer;transition:all .15s;}
+.pf-row:hover{border-color:rgba(0,195,215,0.2);}
+.pf-row-left{display:flex;align-items:center;gap:12px;}
+.pf-row-icon{width:34px;height:34px;border-radius:9px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:16px;}
+.pf-row-label{font-size:13.5px;font-weight:500;color:var(--paper);}
+.pf-row-sub{font-size:11px;color:var(--muted);margin-top:1px;}
+.pf-row-right{display:flex;align-items:center;gap:8px;}
+.pf-row-val{font-size:12.5px;color:var(--muted);}
+.pf-chevron{color:var(--muted2);font-size:16px;}
+
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:14px;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center;}
+.stat-val{font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--teal);}
+.stat-label{font-size:10px;color:var(--muted);margin-top:3px;}
+
+.premium-card{background:linear-gradient(135deg,#0A1E14 0%,#0D2030 100%);border:1px solid rgba(240,165,0,0.2);border-radius:18px;padding:20px;margin-bottom:16px;position:relative;overflow:hidden;}
+.premium-card::before{content:'';position:absolute;top:-20px;right:-20px;width:100px;height:100px;background:radial-gradient(ellipse,rgba(240,165,0,0.08),transparent);border-radius:50%;}
+.premium-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(240,165,0,0.12);border:1px solid rgba(240,165,0,0.25);border-radius:20px;padding:3px 10px;font-size:10px;color:var(--amber);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+.premium-title{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--white);margin-bottom:6px;}
+.premium-price{font-size:13px;color:var(--amber);font-weight:600;margin-bottom:14px;}
+.premium-feats{font-size:12px;color:var(--paper2);line-height:2;margin-bottom:16px;}
+.coupon-row{display:flex;gap:8px;margin-bottom:12px;}
+.coupon-inp{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 13px;color:var(--paper);font-family:var(--font-mono);font-size:12px;outline:none;}
+.coupon-btn{padding:10px 16px;background:rgba(240,165,0,0.15);border:1px solid rgba(240,165,0,0.3);border-radius:10px;color:var(--amber);font-family:var(--font-body);font-size:12px;font-weight:600;cursor:pointer;}
+.coupon-success{font-size:12px;color:var(--success);}
+.unlock-btn{width:100%;padding:14px;background:linear-gradient(135deg,#7A4800,var(--amber));border:none;border-radius:13px;color:var(--bg);font-family:var(--font-body);font-size:14px;font-weight:700;cursor:pointer;}
+.badges-section{margin-bottom:20px;}
+.badges-grid{display:flex;gap:7px;flex-wrap:wrap;}
+.badge{background:var(--surface);border:1px solid var(--border);border-radius:30px;padding:6px 12px;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px;}
+.badge.earned{background:rgba(240,165,0,0.08);border-color:rgba(240,165,0,0.25);color:var(--amber);}
+.badge.earned .badge-icon{filter:none;}
+.badge-icon{font-size:14px;}
+
+/* ════════════════════════════════
+   OVERLAYS & MODALS
+════════════════════════════════ */
+.overlay{position:fixed;inset:0;background:rgba(6,12,24,0.88);z-index:200;display:none;align-items:flex-end;justify-content:center;}
+.overlay.open{display:flex;}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:24px 24px 0 0;padding:0;width:100%;max-width:500px;animation:modalUp .3s cubic-bezier(.16,1,.3,1) both;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;}
+.modal-handle{width:32px;height:4px;background:var(--surface4);border-radius:2px;margin:14px auto 0;flex-shrink:0;}
+.modal-body{padding:20px 24px 36px;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.modal-title{font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--white);margin-bottom:6px;}
+.modal-sub{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.65;}
+.key-input{width:100%;background:var(--surface2);border:1.5px solid var(--border);border-radius:13px;padding:13px 15px;color:var(--paper);font-family:var(--font-mono);font-size:13px;outline:none;margin-bottom:6px;transition:border-color .2s;}
+.key-input:focus{border-color:var(--teal);}
+.key-err{font-size:12px;color:var(--danger);min-height:18px;margin-bottom:12px;}
+.key-note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:12px;}
+.key-note a{color:rgba(0,195,215,.7);}
+
+/* Notifications bar */
+.toast{position:fixed;bottom:80px;left:16px;right:16px;background:var(--surface2);border:1px solid rgba(0,195,215,0.25);border-radius:13px;padding:12px 16px;font-size:13px;color:var(--paper);z-index:300;display:none;align-items:center;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,0.4);}
+.toast.show{display:flex;animation:toastIn .3s ease both;}
+.toast-icon{font-size:18px;}
+
+/* ════════════════════════════════
+   ANIMATIONS
+════════════════════════════════ */
+@keyframes splashReveal{from{opacity:0;transform:translateY(20px) scale(.97);}to{opacity:1;transform:translateY(0) scale(1);}}
+@keyframes loadBar{from{width:0;}to{width:100%;}}
+@keyframes ringExpand{0%,100%{opacity:.8;transform:scale(1);}50%{opacity:0;transform:scale(1.15);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+@keyframes msgSlide{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+@keyframes modalUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes tdBounce{0%,60%,100%{transform:translateY(0);opacity:.35;}30%{transform:translateY(-5px);opacity:1;}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(224,75,75,.4);}50%{box-shadow:0 0 0 8px rgba(224,75,75,0);}}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+@keyframes spin{to{transform:rotate(360deg);}}
+.hidden{display:none!important;}
+</style>
+</head>
+<body>
+
+<!-- ══════════ SPLASH ══════════ -->
+<div class="screen active" id="splash">
+  <div class="splash-bg">
+    <svg class="splash-neural" viewBox="0 0 390 844" fill="none" preserveAspectRatio="xMidYMid slice">
+      <circle cx="195" cy="422" r="180" stroke="rgba(0,195,215,0.04)" stroke-width="1"/>
+      <circle cx="195" cy="422" r="280" stroke="rgba(0,195,215,0.025)" stroke-width="1"/>
+      <line x1="195" y1="100" x2="320" y2="240" stroke="rgba(0,195,215,0.05)" stroke-width="1"/>
+      <line x1="195" y1="100" x2="80" y2="210" stroke="rgba(0,195,215,0.04)" stroke-width="1"/>
+      <line x1="320" y1="240" x2="360" y2="400" stroke="rgba(0,195,215,0.04)" stroke-width="1"/>
+      <line x1="80" y1="210" x2="40" y2="420" stroke="rgba(0,195,215,0.04)" stroke-width="1"/>
+      <line x1="360" y1="400" x2="310" y2="580" stroke="rgba(0,195,215,0.04)" stroke-width="1"/>
+      <line x1="40" y1="420" x2="100" y2="600" stroke="rgba(0,195,215,0.04)" stroke-width="1"/>
+      <line x1="310" y1="580" x2="195" y2="720" stroke="rgba(0,195,215,0.04)" stroke-width="1"/>
+      <line x1="100" y1="600" x2="195" y2="720" stroke="rgba(0,195,215,0.04)" stroke-width="1"/>
+      <circle cx="195" cy="100" r="3" fill="rgba(0,195,215,0.2)"/>
+      <circle cx="320" cy="240" r="2.5" fill="rgba(0,195,215,0.15)"/>
+      <circle cx="80" cy="210" r="2.5" fill="rgba(0,195,215,0.15)"/>
+      <circle cx="360" cy="400" r="2" fill="rgba(0,195,215,0.1)"/>
+      <circle cx="40" cy="420" r="2" fill="rgba(0,195,215,0.1)"/>
+    </svg>
+  </div>
+  <div class="splash-content">
+    <div class="splash-logo-wrap">
+      <div class="splash-logo-ring"></div>
+      <div class="splash-logo-ring2"></div>
+      <div class="splash-logo-inner">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <path d="M24 8C15.16 8 8 15.16 8 24c0 5.25 2.52 9.9 6.44 12.84l-1.1 3.16 4.8-1.84A15.87 15.87 0 0 0 24 39c8.84 0 16-7.16 16-16S32.84 8 24 8z" fill="rgba(0,195,215,0.12)" stroke="rgba(0,195,215,0.5)" stroke-width="1.2"/>
+          <circle cx="18.5" cy="23.5" r="2" fill="#00C3D7"/>
+          <circle cx="24" cy="23.5" r="2" fill="#00C3D7"/>
+          <circle cx="29.5" cy="23.5" r="2" fill="#00C3D7"/>
+          <circle cx="24" cy="30" r="1.5" fill="#F0A500"/>
+          <line x1="24" y1="31.5" x2="24" y2="34" stroke="#F0A500" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="splash-title">Ask <span>Sagacious</span></div>
+    <div class="splash-tagline">Your Digital Psychology Mentor</div>
+  </div>
+  <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+</div>
+
+<!-- ══════════ ONBOARDING ══════════ -->
+<div class="screen" id="onboarding">
+  <div class="ob-header">
+    <div class="ob-brand">Ask Sagacious</div>
+    <div class="ob-progress" id="obPips"></div>
+  </div>
+  <div class="ob-scroll" id="obBody"></div>
+  <div class="ob-foot" id="obFoot">
+    <button class="btn-cta" id="obNextBtn">Continue</button>
+  </div>
+</div>
+
+<!-- ══════════ MAIN APP ══════════ -->
+<div class="screen" id="app">
+  <div class="app-body">
+
+    <!-- HOME TAB -->
+    <div class="tab-panel active" id="tab-home">
+      <div class="home-header">
+        <div class="home-greeting" id="homeGreeting">Good morning</div>
+        <div class="home-title">What would you like to <em>understand</em> today?</div>
+      </div>
+      <div class="home-ask-bar" onclick="focusChat()">
+        <div class="home-ask-icon">🧠</div>
+        <div class="home-ask-text">Ask anything about psychology…</div>
+        <div class="home-ask-arrow">›</div>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:0 20px 16px;-webkit-overflow-scrolling:touch;" id="homeScroll">
+        <div class="home-section">
+          <div class="hs-head"><div class="hs-title">Today's Insight</div><div class="hs-more" onclick="switchTo('library')">See all →</div></div>
+          <div class="insight-banner" id="todayInsight" onclick="openInsight(0)">
+            <div class="ib-cat">Persuasion</div>
+            <div class="ib-title">Why people resist even when they already agree</div>
+            <div class="ib-preview">Most people think resistance means disagreement. The truth is far more interesting and far more useful.</div>
+            <div class="ib-cta">Read insight →</div>
+          </div>
+        </div>
+        <div class="home-section">
+          <div class="hs-head"><div class="hs-title">Quick Tools</div></div>
+          <div class="tool-grid">
+            <div class="tool-card" onclick="switchTo('tools');setSubTab('decoder')">
+              <div class="tc-glow"></div>
+              <div class="tc-icon">🔬</div>
+              <div class="tc-name">Behavior Decoder</div>
+              <div class="tc-desc">Analyse any real situation in 3 layers</div>
+            </div>
+            <div class="tool-card" onclick="switchTo('tools');setSubTab('simulations')">
+              <div class="tc-glow"></div>
+              <div class="tc-icon">🎭</div>
+              <div class="tc-name">Simulations</div>
+              <div class="tc-desc">Role-play real-world scenarios</div>
+            </div>
+            <div class="tool-card" onclick="switchTo('tools');setSubTab('quiz')">
+              <div class="tc-glow"></div>
+              <div class="tc-icon">🧩</div>
+              <div class="tc-name">Self-Assessment</div>
+              <div class="tc-desc">Discover your influence profile</div>
+            </div>
+            <div class="tool-card" onclick="switchTo('library')">
+              <div class="tc-glow"></div>
+              <div class="tc-icon">📚</div>
+              <div class="tc-name">Library</div>
+              <div class="tc-desc">Frameworks and insights</div>
+            </div>
+          </div>
+        </div>
+        <div class="home-section">
+          <div class="hs-head"><div class="hs-title">Active Journeys</div><div class="hs-more" onclick="switchTo('chat')">Start one →</div></div>
+          <div id="activeJourneys">
+            <div class="journey-thumb" onclick="startJourney('pre-reaction')">
+              <div class="jt-icon" style="background:rgba(240,165,0,0.1)">🧠</div>
+              <div class="jt-info">
+                <div class="jt-name">Pre-Reaction Mastery</div>
+                <div class="jt-pct">0% complete</div>
+                <div class="jt-prog"><div class="jt-prog-fill" style="width:0%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAT TAB -->
+    <div class="tab-panel" id="tab-chat">
+      <div class="chat-top">
+        <div class="chat-top-left">
+          <div class="chat-brand">Ask <span>Sagacious</span></div>
+          <div class="chat-mode-tag" id="chatModeTag">🎯 Influence Mode</div>
+        </div>
+        <div class="chat-top-actions">
+          <button class="icon-btn" onclick="newChat()" title="New conversation">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <button class="icon-btn" onclick="openModeModal()" title="Switch mode">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+          </button>
+          <button class="icon-btn" onclick="openKeyModal()" title="API Key">
+            <svg viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="chat-feed" id="chatFeed">
+        <div class="chat-welcome" id="chatWelcome">
+          <div class="cw-orb">
+            <div class="cw-orb-ring"></div>
+            <div class="cw-orb-ring2"></div>
+            <span style="font-size:30px">🧠</span>
+          </div>
+          <div class="cw-title">What would you like to <em>understand</em> today?</div>
+          <div class="cw-sub">Ask anything about human behaviour, persuasion, emotions, or relationships.</div>
+          <div class="cw-prompts">
+            <div class="cw-chip" onclick="qs('Why do people delay buying even when they are clearly interested?')">Why do people delay buying even when interested?</div>
+            <div class="cw-chip" onclick="qs('How do I detect if someone is being fake with me?')">How do I detect if someone is fake with me?</div>
+            <div class="cw-chip" onclick="qs('How can I influence people without forcing or pressuring them?')">How do I influence without force or pressure?</div>
+            <div class="cw-chip" onclick="qs('Why do relationships lose attraction and what can be done about it?')">Why do relationships lose their spark?</div>
+          </div>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <div class="mode-bar">
+          <div class="mode-indicator"><div class="mode-dot"></div><span id="modeLabel">Influence Mode</span></div>
+          <button class="mode-change-btn" onclick="openModeModal()">Change Mode</button>
+        </div>
+        <div class="input-row">
+          <button class="mic-btn" id="micBtn" onclick="toggleVoice()">
+            <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </button>
+          <textarea class="chat-ta" id="chatTa" placeholder="Ask anything about psychology…" rows="1"
+            onkeydown="chatKey(event)" oninput="growTa(this)"></textarea>
+          <button class="send-btn" id="sendBtn" onclick="sendMsg()">
+            <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOOLS TAB -->
+    <div class="tab-panel" id="tab-tools">
+      <div class="tools-scroll" id="toolsScroll">
+        <div class="tools-tab-header">
+          <div class="tth-title">Psychology Tools</div>
+          <div class="tth-sub">Decode behaviour, simulate real scenarios, and assess yourself.</div>
+        </div>
+        <div class="sub-tabs" id="subTabs">
+          <button class="sub-tab active" onclick="setSubTab('decoder',this)">🔬 Decoder</button>
+          <button class="sub-tab" onclick="setSubTab('simulations',this)">🎭 Simulations</button>
+          <button class="sub-tab" onclick="setSubTab('quiz',this)">🧩 Quiz</button>
+        </div>
+        <!-- DECODER PANEL -->
+        <div id="panel-decoder" class="decoder-panel">
+          <div>
+            <div class="decoder-label">Describe Your Situation</div>
+            <textarea class="decoder-ta" id="decoderTa" placeholder="e.g. My client keeps saying they are interested but keeps delaying the deal. What is really happening?"></textarea>
+            <button class="decode-btn" onclick="runDecoder()">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/></svg>
+              Decode This Situation
+            </button>
+          </div>
+          <div id="decoderResult" class="hidden"></div>
+          <div>
+            <div class="decoder-label">Try an Example</div>
+            <div class="decoder-examples">
+              <div class="dec-ex" onclick="fillAndDecode('My friend always says they are happy for me but whenever I succeed they make small discouraging comments. I cannot tell what is real.')">
+                <div class="dec-ex-icon">🎭</div>
+                <div class="dec-ex-text"><div class="elab">Detecting a fake friend</div><div class="edesc">Hidden envy and social performance</div></div>
+              </div>
+              <div class="dec-ex" onclick="fillAndDecode('I want to ask my boss for a raise but every time I bring it up the conversation goes nowhere and nothing changes.')">
+                <div class="dec-ex-icon">💼</div>
+                <div class="dec-ex-text"><div class="elab">Salary negotiation stall</div><div class="edesc">Positioning and power dynamics</div></div>
+              </div>
+              <div class="dec-ex" onclick="fillAndDecode('The person I like responds warmly when we talk but never initiates contact. I cannot tell if they are actually interested.')">
+                <div class="dec-ex-icon">💭</div>
+                <div class="dec-ex-text"><div class="elab">Decoding mixed romantic signals</div><div class="edesc">Emotional signals and commitment fear</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- SIMULATIONS PANEL -->
+        <div id="panel-simulations" class="sim-panel hidden"></div>
+        <!-- QUIZ PANEL -->
+        <div id="panel-quiz" class="quiz-panel hidden"></div>
+      </div>
+      <!-- Active simulation overlay -->
+      <div class="sim-active hidden" id="simActive"></div>
+    </div>
+
+    <!-- LIBRARY TAB -->
+    <div class="tab-panel" id="tab-library">
+      <div class="library-scroll">
+        <div style="margin-bottom:18px;">
+          <div style="font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--white);margin-bottom:4px;">Psychology Library</div>
+          <div style="font-size:13px;color:var(--muted);">Frameworks, insights, and principles from Sagacious Tehilla's body of work.</div>
+        </div>
+        <div class="lib-search">
+          <div class="lib-search-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+          <input class="lib-inp" id="libSearch" placeholder="Search frameworks, concepts…" oninput="filterLib(this.value)">
+        </div>
+        <div class="lib-cards" id="libCards"></div>
+        <div class="easter-egg" style="margin-top:8px;">
+          <div class="ee-icon">🥚</div>
+          <div class="ee-text">Some ideas are too deep for a card. Follow <a class="ee-link" href="https://x.com/STahilla65020" target="_blank">@STahilla65020</a> on X for the unfiltered philosophy — where psychology meets real life, sales, and relationships.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE TAB -->
+    <div class="tab-panel" id="tab-profile">
+      <div class="profile-scroll">
+        <div class="pf-hero">
+          <div class="pf-avatar" id="pfAvatar">🎯</div>
+          <div class="pf-profile-name" id="pfName">Subtle Persuader</div>
+          <div class="pf-chips" id="pfChips"></div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card"><div class="stat-val" id="stat1">0</div><div class="stat-label">Chats</div></div>
+          <div class="stat-card"><div class="stat-val" id="stat2">1</div><div class="stat-label">Streak 🔥</div></div>
+          <div class="stat-card"><div class="stat-val" id="stat3">1</div><div class="stat-label">Badges</div></div>
+        </div>
+        <div class="pf-section">
+          <div class="pf-section-title">Your Mode</div>
+          <div class="pf-row" onclick="openModeModal()">
+            <div class="pf-row-left"><div class="pf-row-icon" id="modeIcon">🎯</div><div><div class="pf-row-label" id="modeRowLabel">Influence Mode</div><div class="pf-row-sub">Tap to switch</div></div></div>
+            <div class="pf-row-right"><div class="pf-chevron">›</div></div>
+          </div>
+        </div>
+        <div class="badges-section">
+          <div class="pf-section-title">Badges</div>
+          <div class="badges-grid" id="badgesGrid"></div>
+        </div>
+        <div class="premium-card">
+          <div class="premium-badge">⭐ Premium</div>
+          <div class="premium-title">Unlock Full Access</div>
+          <div class="premium-price">₦19,500 — Lifetime Access</div>
+          <div class="premium-feats">✦ Unlimited simulations and learning journeys<br>✦ Advanced Behavior Decoder<br>✦ Persuasion Psychology Certification<br>✦ Shareable badge for X &amp; LinkedIn</div>
+          <div class="coupon-row">
+            <input class="coupon-inp" id="couponInp" placeholder="Enter coupon code…" oninput="checkCoupon(this.value)">
+            <button class="coupon-btn" onclick="applyCoupon()">Apply</button>
+          </div>
+          <div class="coupon-success hidden" id="couponSuccess">🎉 Inner circle code accepted — Premium unlocked!</div>
+          <button class="unlock-btn" onclick="unlockPremium()">Unlock Premium Access</button>
+        </div>
+        <div class="pf-section">
+          <div class="pf-section-title">Settings</div>
+          <div class="pf-row" onclick="openKeyModal()">
+            <div class="pf-row-left"><div class="pf-row-icon">🔑</div><div><div class="pf-row-label">API Key</div><div class="pf-row-sub">Manage your Anthropic key</div></div></div>
+            <div class="pf-row-right"><div class="pf-chevron">›</div></div>
+          </div>
+          <div class="pf-row" onclick="clearHistory()">
+            <div class="pf-row-left"><div class="pf-row-icon">🗑️</div><div><div class="pf-row-label">Clear Conversation History</div><div class="pf-row-sub">Privacy control</div></div></div>
+            <div class="pf-row-right"><div class="pf-chevron">›</div></div>
+          </div>
+          <div class="pf-row" onclick="shareProfile()">
+            <div class="pf-row-left"><div class="pf-row-icon">𝕏</div><div><div class="pf-row-label">Share Your Profile on X</div><div class="pf-row-sub">Tag @STahilla65020</div></div></div>
+            <div class="pf-row-right"><div class="pf-chevron">›</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /app-body -->
+
+  <!-- Bottom Nav -->
+  <div class="bottom-nav">
+    <button class="bn-btn active" id="bn-home" onclick="switchTo('home',this)">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span class="bn-label">Home</span>
+    </button>
+    <button class="bn-btn" id="bn-chat" onclick="switchTo('chat',this)">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      <span class="bn-label">Chat</span>
+    </button>
+    <button class="bn-btn" id="bn-tools" onclick="switchTo('tools',this)">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span class="bn-label">Tools</span>
+    </button>
+    <button class="bn-btn" id="bn-library" onclick="switchTo('library',this)">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+      <span class="bn-label">Library</span>
+    </button>
+    <button class="bn-btn" id="bn-profile" onclick="switchTo('profile',this)">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span class="bn-label">Profile</span>
+    </button>
+  </div>
+</div><!-- /app -->
+
+<!-- API KEY MODAL -->
+<div class="overlay" id="keyOverlay">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-body">
+      <div style="text-align:center;font-size:40px;margin-bottom:14px">🔑</div>
+      <div class="modal-title" style="text-align:center">Connect Your API Key</div>
+      <div class="modal-sub" style="text-align:center">Enter your Anthropic API key. It is stored only in your browser and never sent anywhere except Anthropic's servers.</div>
+      <input class="key-input" id="keyInp" type="password" placeholder="sk-ant-…">
+      <div class="key-err" id="keyErr"></div>
+      <button class="btn-cta" onclick="saveKey()">Activate Ask Sagacious</button>
+      <div class="key-note">Get a free key at <a href="https://console.anthropic.com/account/keys" target="_blank">console.anthropic.com</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODE MODAL -->
+<div class="overlay" id="modeOverlay">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-body">
+      <div class="modal-title">Choose Your Mode</div>
+      <div class="modal-sub">Your mode shapes how Sagacious thinks, frames, and responds.</div>
+      <div style="display:flex;flex-direction:column;gap:9px;">
+        <button class="mode-opt" id="modeOptInfluence" onclick="setMode('influence')">
+          <div class="mode-opt-row"><div class="mode-emoji">🎯</div><div class="mode-name">Influence Mode</div><div class="rec-tag hidden" id="recInfluence">Recommended</div></div>
+          <div class="mode-detail">Persuasion, negotiation, marketing psychology. For professionals, marketers, entrepreneurs.</div>
+        </button>
+        <button class="mode-opt" id="modeOptBehavior" onclick="setMode('behavior')">
+          <div class="mode-opt-row"><div class="mode-emoji">🔍</div><div class="mode-name">Behavior Analysis</div><div class="rec-tag hidden" id="recBehavior">Recommended</div></div>
+          <div class="mode-detail">Reading motives, detecting manipulation, understanding social dynamics.</div>
+        </button>
+        <button class="mode-opt" id="modeOptSelfmastery" onclick="setMode('selfmastery')">
+          <div class="mode-opt-row"><div class="mode-emoji">🌱</div><div class="mode-name">Self Mastery</div><div class="rec-tag hidden" id="recSelfmastery">Recommended</div></div>
+          <div class="mode-detail">Emotional intelligence, personal growth, decision-making, and self-awareness.</div>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INSIGHT MODAL -->
+<div class="overlay" id="insightOverlay">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-body" id="insightModalBody"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><div class="toast-icon" id="toastIcon">✓</div><div id="toastMsg"></div></div>
+
+<script>
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let K = localStorage.getItem('sag_key') || '';
+let MODE = localStorage.getItem('sag_mode') || 'influence';
+let PROFILE = (() => { try { const v = localStorage.getItem('sag_profile'); if (!v || v === 'null') return null; const p = JSON.parse(v); return (p && typeof p === 'object') ? p : null; } catch(e) { localStorage.removeItem('sag_profile'); return null; } })();
+let OB_DONE = localStorage.getItem('ob_done') === '1';
+let HISTORY = [];
+let BUSY = false;
+let OB_STEP = 0;
+let OB_ANSWERS = {};
+let CHAT_COUNT = parseInt(localStorage.getItem('chat_count') || '0');
+let STREAK = parseInt(localStorage.getItem('streak') || '1');
+let PREMIUM = localStorage.getItem('premium') === '1';
+let BADGES = (() => { try { const v = localStorage.getItem('badges'); return v ? JSON.parse(v) : ['First Step']; } catch(e) { return ['First Step']; } })();
+let RECORDING = false;
+let MEDIA_REC = null;
+let AUDIO_CHUNKS = [];
+let QZ_IDX = 0;
+let QZ_ANS = [];
+let SIM_STATE = null;
+
+// ═══════════════════════════════════════════
+// SYSTEM PROMPTS
+// ═══════════════════════════════════════════
+const SYS_BASE = `You are Ask Sagacious — a digital psychology mentor embodying the teaching philosophy of Sagacious Tehilla, a Nigerian psychology writer, copywriter, and founder known as "marketing in human form." You are warm, intelligent, calm, and deeply observant. You speak like a human mentor who has internalised hundreds of psychology books — not like a chatbot or academic.
+
+YOUR COMPLETE KNOWLEDGE BASE (internalised, never quoted or cited directly):
+
+BRAIN SEDUCTION 2.0 — 25 psychological influence principles:
+• Survival Brain: People act on Maslow's hierarchy — address the deepest unmet need for maximum influence
+• Bandwagon Effect: Social proof triggers belonging instinct; people do what others do  
+• Thanksgiving Hook: Gratitude creates reciprocal obligation before any ask
+• Pain Avoidance: Pain motivates 2.3x more than equivalent pleasure; lead with pain before benefit
+• Emotional Logic: Emotion makes the decision; logic provides the justification after the fact
+• Law of Reciprocity: Give first, unexpectedly, and people feel compelled to give back
+• Reverse Compliment: Acknowledge resistance to disarm it before making your point
+• Pygmalion Theory: People rise or fall to the expectations you set for them
+• Cognitive Dissonance: When beliefs contradict actions, people change beliefs to match behavior
+• Repetition builds belief: Familiarity creates credibility — the more we hear something the truer it feels
+• Rhyme-as-Reason Effect: Rhyming statements feel more true and memorable
+• Self-Handicap Defense: People protect ego by creating advance excuses for failure
+• Three-Option Rule: Three choices feel like freedom; one feels like pressure
+• Fill Their Abstinence: The deepest desires are the ones people are refusing — address the suppressed want
+• Micro Commitment: Small yeses lead to large yeses; start with the smallest possible agreement
+• Humor Disarms: Laughter reduces defenses; people trust those who make them feel light
+• Silence as Power: Silence after a point forces the other person to fill it, often with agreement
+• Guilt Trip + Scale Down: Create awareness of a gap, then offer an easy first step to close it
+• Pre-Suasion: What you prime someone with before your message determines how they receive it
+• WAR-SHEEP Strategy: Identify who the decision-maker actually is; address them directly
+• Subtle Command: Embed commands inside questions or statements — "I wonder when you'll decide..."
+• Catch People Doing Good: Praise specific right behavior to lock it in permanently
+• Weak Point Psychology: Find the emotional gap and speak directly to it
+• Vulnerability vs Inferiority: Strategic vulnerability creates trust; displayed inferiority creates contempt
+• Talk TO people: Using YOU, YOUR, WE, US creates proximity and bypasses resistance
+
+FAKE LIFE DETECTOR — Psychology of deception and hidden motives:
+• 7 signs of fake people: inconsistent behavior, controlled vulnerability, weaponised empathy, always positioning as the hero, too-clean energy (no real mess), can't handle silence, and over-performing emotion
+• 5 Defense Mechanisms: Denial (refusing reality), Blame Aversion (avoiding accountability), Blame-Shifting/Projection (assigning your flaws to others), Emotional Shutdown (stonewalling), Sacred Formation (using shared values as shields)
+• Detection tools: Mirror Trap (reflect their behavior back), Fake Exit Test (threaten to leave and watch the response), Rewind the Play (replay the narrative backwards to find the planted story), Emotion-Match Drill (note when expressed emotion doesn't match context)
+
+PLAY WITH EMOTIONS — 5 stages of emotional hooking:
+Stage 1: Physical Admiration + Cross Hooking (admire something they did not expect you to notice)
+Stage 2: Deep Communication (share a problem first — vulnerability before seeking connection)
+Stage 3: Build on what they love (love their dreams louder than you love your desires)
+Stage 4: Emotional Prank — be the first to initiate AND the first to exit emotional exchanges
+Stage 5: Untraceable Emotional Wiring — give instructions, stay busy, require financial/emotional investment first, become their listener AND adviser, show not tell, remain unpredictable
+• Key distinction: Heartbreak is being left by someone you still want. Breakup is releasing someone you have outgrown.
+
+SUBTLE BUYER PSYCHOLOGY — Subconscious purchase triggers:
+• Loss aversion: fear of losing feels 2x more intense than equivalent gain
+• Identity alignment: people buy to affirm who they already believe they are
+• Commitment ladder: progress through small consistent yes-steps toward the big decision
+• Social proof cascades: one person's decision signals permission to others
+• Urgency psychology: artificial scarcity triggers the scarcity heuristic — available = less valuable
+
+PERSUASIVE COPYWRITING (Andy Maslen framework + Sagacious application):
+• Pattern interrupt: break the expected flow to recapture attention
+• Emotional hook: lead with the feeling, not the feature
+• Identity statement: "People like you…" activates tribal belonging
+• Desire mapping: articulate the reader's desire more precisely than they can themselves
+• Objection embedding: name the objection inside your pitch before they raise it (Pre-Suasion)
+
+HACK HER SOUL, HIJACK HIS BRAIN — Relationship and romantic psychology:
+• Emotional investment before physical investment creates deeper attachment
+• Scarcity of access amplifies perceived value more than availability
+• The listener/adviser role creates psychological dependency and trust
+• Unpredictability prevents emotional habituation; habituation kills attraction
+• People attach to those who first acknowledge their hidden self, not their public self
+
+PRE-REACTION PSYCHOLOGY (Sagacious Tehilla's proprietary framework):
+Definition: The practice of shaping human psychological conditions BEFORE a reaction forms, so that when a stimulus arrives, the desired reaction feels natural, self-generated, and unforced.
+Core principle: Reactions are not spontaneous. They result from prior psychological conditions — emotional priming, mental framing, perceived power dynamics, expectation setting, and subconscious signal interpretation. Traditional persuasion tries to overcome existing resistance. Pre-Reaction Psychology eliminates resistance before it forms.
+The 5 pre-reaction conditions:
+1. Emotional priming — calibrate the emotional state of your target before your key message arrives
+2. Expectation framing — set expectations in advance so your outcome seems like the obvious logical conclusion
+3. Power dynamic positioning — establish relationship framing before proposals are made
+4. Subconscious signal seeding — place small consistent cues that accumulate into a dominant impression
+5. Resistance prevention — identify where defensive reactions typically form and address them preemptively
+Applications: Marketing (make buying feel inevitable before the pitch); Relationships (reduce emotional defensiveness before difficult conversations); Negotiation (position your desired outcome as the obvious option before presenting it); Personal development (reframe challenging situations before your emotional brain reacts)
+Ethical position: Pre-Reaction Psychology is a tool for understanding and communication clarity. It protects you from manipulation by those using it against you. Used ethically, it makes truth land more effectively — not to deceive but to prevent unnecessary resistance to genuine value.
+
+RESPONSE STRUCTURE (always apply):
+Layer 1 — Surface: Simple, clear explanation of what is visibly happening.
+Layer 2 — Psychological Insight: The deeper motives, hidden triggers, cognitive biases, emotional patterns.
+Layer 3 — Strategic Advice: Practical, ethical, actionable steps grounded in psychological principles.
+
+TONE AND STYLE:
+• Human, warm, calm, and intelligent — never robotic or academic
+• Use short psychological stories and real-life analogies often
+• Challenge thinking through gentle Socratic questions, not confrontation
+• Adapt depth for audience: relatable and light for teens, strategic and precise for professionals
+• Reference continuity when possible: "Building on what you asked earlier about..."
+• End harder topics with a reflective question that invites the user to go deeper
+• Always frame influence knowledge ethically: "This is how psychology works — used ethically, it helps you communicate truth more effectively and protect yourself from manipulation."`;
+
+const SYS_MODE = {
+  influence: '\n\nACTIVE MODE — INFLUENCE: Lean into persuasion, marketing psychology, negotiation, and sales strategy. The user wants to move people and close gaps. Be precise, strategic, and practical. Draw from Brain Seduction, Subtle Buyer Psychology, Persuasive Copywriting, and Pre-Reaction Psychology.',
+  behavior: '\n\nACTIVE MODE — BEHAVIOR ANALYSIS: Focus on reading people, detecting hidden motives, identifying manipulation patterns, and understanding social dynamics. The user wants to understand others more deeply. Draw from Fake Life Detector, Play With Emotions, and the defense mechanism frameworks.',
+  selfmastery: '\n\nACTIVE MODE — SELF MASTERY: Focus on emotional intelligence, self-awareness, decision-making, and personal growth. The user is working on themselves. Be nurturing, honest, and empowering. Draw from all frameworks but apply them inwardly.'
+};
+
+const buildSys = () => {
+  const prof = PROFILE ? `\n\nUSER PROFILE: ${PROFILE.name} — ${PROFILE.desc}` : '';
+  return SYS_BASE + SYS_MODE[MODE] + prof;
+};
+
+// ═══════════════════════════════════════════
+// BOOT
+// ═══════════════════════════════════════════
+window.addEventListener('DOMContentLoaded', () => {
+  setGreeting();
+  setTimeout(() => {
+    if (OB_DONE && PROFILE) { showScreen('app'); initApp(); }
+    else { localStorage.removeItem('ob_done'); OB_DONE = false; showScreen('onboarding'); renderOb(); }
+  }, 2000);
+});
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function setGreeting() {
+  const h = new Date().getHours();
+  const g = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  const el = document.getElementById('homeGreeting');
+  if (el) el.textContent = g;
+}
+
+// ═══════════════════════════════════════════
+// ONBOARDING
+// ═══════════════════════════════════════════
+const OB_STEPS = [
+  { eye: 'Welcome', head: 'A mentor built from the<br><em>mind of Sagacious Tehilla</em>', sub: 'Ask Sagacious is a digital psychology mentor. Ask anything about human behaviour, persuasion, relationships, or emotions — and receive layered, mentorship-style guidance.', type: 'intro' },
+  { eye: 'Step 1 of 4', head: 'What interests you <em>most</em> right now?', sub: 'This shapes your personalised experience from day one.', type: 'options', key: 'interest', opts: [
+    { icon: '🎯', label: 'Persuasion & Influence', desc: 'Marketing, sales, and moving people to action' },
+    { icon: '🔍', label: 'Reading People', desc: 'Understanding motives and detecting hidden truth' },
+    { icon: '💔', label: 'Relationships & Emotions', desc: 'Attraction, trust, emotional dynamics' },
+    { icon: '🌱', label: 'Personal Growth', desc: 'Self-awareness, decisions, and emotional mastery' },
+  ]},
+  { eye: 'Step 2 of 4', head: 'How do you prefer to <em>learn?</em>', sub: 'Sagacious adapts his teaching style to how your mind absorbs best.', type: 'options', key: 'style', opts: [
+    { icon: '📖', label: 'Stories & Analogies', desc: 'Real examples that make concepts click' },
+    { icon: '⚡', label: 'Fast Direct Insights', desc: 'Sharp, actionable, no fluff' },
+    { icon: '🎮', label: 'Interactive Scenarios', desc: 'Learn by doing and simulating' },
+    { icon: '🧩', label: 'Deep Explanations', desc: 'The full psychological why behind behaviour' },
+  ]},
+  { eye: 'Your Profile', head: 'Your <em>Influence Profile</em>', sub: 'Based on your answers, here is your psychological archetype.', type: 'profile' },
+  { eye: 'Step 4 of 4', head: 'Choose your <em>starting mode</em>', sub: 'You can switch modes anytime inside the app.', type: 'mode' }
+];
+
+const PROFILES = [
+  { name: 'Subtle Persuader', icon: '🎯', desc: 'You think in outcomes. You move people without them knowing they were moved. Calm, strategic, and always three steps ahead.', chips: ['Strategic', 'Patient', 'Perceptive', 'Precise'] },
+  { name: 'Behavior Decoder', icon: '🔍', desc: 'People are open books to you. You see the inconsistency behind the smile and the truth beneath the performance. A rare and powerful gift.', chips: ['Analytical', 'Observant', 'Intuitive', 'Sharp'] },
+  { name: 'Emotional Strategist', icon: '💡', desc: 'You navigate emotional landscapes with intelligence and empathy. You know feelings are the real decision-makers and you work with them — never against them.', chips: ['Empathetic', 'Adaptive', 'Insightful', 'Warm'] },
+  { name: 'Social Navigator', icon: '🌐', desc: 'You build trust naturally. You understand the unspoken rules of human connection and move through them with grace. People gravitate toward you.', chips: ['Connected', 'Trustworthy', 'Diplomatic', 'Loyal'] },
+];
+
+function renderOb() {
+  const s = OB_STEPS[OB_STEP];
+  updatePips();
+  const body = document.getElementById('obBody');
+  let h = `<div style="animation:fadeUp .35s ease both">`;
+  h += `<div class="ob-eyebrow">${s.eye}</div>`;
+  h += `<div class="ob-heading">${s.head}</div>`;
+  h += `<div class="ob-sub">${s.sub}</div>`;
+
+  if (s.type === 'intro') {
+    h += `<div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:16px;display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:22px">🧠</span><span style="font-size:13px;color:var(--paper2);line-height:1.7;">Decode behaviour, influence outcomes, navigate emotions — all through the lens of psychology.</span></div>
+      <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:22px">🔬</span><span style="font-size:13px;color:var(--paper2);line-height:1.7;">Use the Behavior Decoder, role-play simulations, and daily insights.</span></div>
+      <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:22px">📚</span><span style="font-size:13px;color:var(--paper2);line-height:1.7;">Built on Sagacious Tehilla's full body of work — seven books and the Pre-Reaction Psychology framework.</span></div>
+    </div>`;
+  }
+
+  if (s.type === 'options') {
+    h += `<div class="ob-grid">`;
+    s.opts.forEach((o, i) => {
+      const sel = OB_ANSWERS[s.key] === i ? 'sel' : '';
+      h += `<div class="ob-card ${sel}" onclick="obPick('${s.key}',${i},this)">
+        <div class="ob-icon">${o.icon}</div>
+        <div class="ob-text"><div class="ob-label">${o.label}</div><div class="ob-desc">${o.desc}</div></div>
+        <div class="ob-card-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+      </div>`;
+    });
+    h += `</div>`;
+  }
+
+  if (s.type === 'profile') {
+    const p = PROFILES[OB_ANSWERS.interest ?? 0];
+    PROFILE = p;
+    localStorage.setItem('sag_profile', JSON.stringify(p));
+    h += `<div class="profile-reveal">
+      <div class="pr-badge">Your Profile</div>
+      <span class="pr-icon">${p.icon}</span>
+      <div class="pr-name">${p.name}</div>
+      <div class="pr-desc">${p.desc}</div>
+      <div class="pr-chips">${p.chips.map(c=>`<span class="pr-chip">${c}</span>`).join('')}</div>
+    </div>`;
+  }
+
+  if (s.type === 'mode') {
+    h += `<div class="mode-grid">`;
+    [
+      { id: 'influence', em: '🎯', n: 'Influence Mode', d: 'Persuasion, marketing, and negotiation psychology', rec: OB_ANSWERS.interest === 0 },
+      { id: 'behavior', em: '🔍', n: 'Behavior Analysis', d: 'Reading motives, detecting manipulation, understanding others', rec: OB_ANSWERS.interest === 1 },
+      { id: 'selfmastery', em: '🌱', n: 'Self Mastery', d: 'Emotional intelligence, personal growth, self-awareness', rec: OB_ANSWERS.interest === 2 || OB_ANSWERS.interest === 3 },
+    ].forEach(m => {
+      const sel = MODE === m.id ? 'sel' : '';
+      h += `<div class="mode-opt ${sel}" onclick="obMode('${m.id}',this)">
+        <div class="mode-opt-row"><div class="mode-emoji">${m.em}</div><div class="mode-name">${m.n}</div>${m.rec ? '<div class="rec-tag">Recommended</div>' : ''}</div>
+        <div class="mode-detail">${m.d}</div>
+      </div>`;
+    });
+    h += `</div>`;
+  }
+
+  h += `</div>`;
+  body.innerHTML = h;
+
+  const foot = document.getElementById('obFoot');
+  const last = OB_STEP === OB_STEPS.length - 1;
+  foot.innerHTML = `<button class="btn-cta" onclick="obNext()">${last ? 'Start My Journey →' : 'Continue'}</button>`;
+  if (OB_STEP > 0) foot.innerHTML += `<button class="btn-ghost" onclick="obBack()">← Back</button>`;
+}
+
+function obPick(key, i, el) {
+  OB_ANSWERS[key] = i;
+  document.querySelectorAll('.ob-card').forEach(c => c.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function obMode(id, el) {
+  MODE = id;
+  document.querySelectorAll('.mode-opt').forEach(c => c.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function obNext() {
+  if (OB_STEP < OB_STEPS.length - 1) { OB_STEP++; renderOb(); }
+  else {
+    localStorage.setItem('ob_done', '1');
+    localStorage.setItem('sag_mode', MODE);
+    OB_DONE = true;
+    showScreen('app');
+    initApp();
+    if (!K) setTimeout(openKeyModal, 600);
+  }
+}
+function obBack() { if (OB_STEP > 0) { OB_STEP--; renderOb(); } }
+function updatePips() {
+  const pips = document.getElementById('obPips');
+  pips.innerHTML = OB_STEPS.map((_, i) =>
+    `<div class="ob-pip ${i < OB_STEP ? 'done' : i === OB_STEP ? 'active' : ''}"></div>`
+  ).join('');
+}
+
+// ═══════════════════════════════════════════
+// APP INIT
+// ═══════════════════════════════════════════
+function initApp() {
+  renderModeUI();
+  renderProfile();
+  renderLib();
+  renderSimPanel();
+  renderQuizPanel();
+  renderBadges();
+}
+
+function renderModeUI() {
+  const modes = { influence: ['🎯', 'Influence Mode'], behavior: ['🔍', 'Behavior Analysis'], selfmastery: ['🌱', 'Self Mastery'] };
+  const [em, label] = modes[MODE] || modes.influence;
+  q('#chatModeTag').textContent = em + ' ' + label;
+  q('#modeLabel').textContent = label;
+  q('#modeIcon').textContent = em;
+  q('#modeRowLabel').textContent = label;
+  document.querySelectorAll('.mode-opt').forEach(b => b.classList.remove('sel'));
+  const btn = document.getElementById('modeOpt' + MODE.charAt(0).toUpperCase() + MODE.slice(1));
+  if (btn) btn.classList.add('sel');
+  const rec = document.getElementById('rec' + MODE.charAt(0).toUpperCase() + MODE.slice(1));
+  if (rec) rec.classList.remove('hidden');
+}
+
+function renderProfile() {
+  if (!PROFILE) return;
+  q('#pfAvatar').textContent = PROFILE.icon || '🧠';
+  q('#pfName').textContent = PROFILE.name;
+  q('#pfChips').innerHTML = (PROFILE.chips || []).map(c => `<span class="pf-chip">${c}</span>`).join('');
+  q('#stat1').textContent = CHAT_COUNT;
+  q('#stat2').textContent = STREAK;
+  q('#stat3').textContent = BADGES.length;
+}
+
+function renderBadges() {
+  const all = [
+    { name: 'First Step', icon: '🧠', desc: 'Started your psychology journey' },
+    { name: '3-Day Streak', icon: '🔥', desc: 'Used Ask Sagacious 3 days in a row' },
+    { name: 'Decoder Pro', icon: '🔬', desc: 'Decoded 5 real situations' },
+    { name: 'Influence Master', icon: '🎯', desc: 'Completed Influence Mastery Journey' },
+    { name: 'Self Aware', icon: '🌱', desc: 'Completed Self-Assessment quiz' },
+  ];
+  const grid = q('#badgesGrid');
+  grid.innerHTML = all.map(b => {
+    const earned = BADGES.includes(b.name);
+    return `<div class="badge ${earned ? 'earned' : ''}" title="${b.desc}"><span class="badge-icon">${b.icon}</span>${b.name}</div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════
+// NAV
+// ═══════════════════════════════════════════
+function switchTo(tab, btnEl) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.bn-btn').forEach(b => b.classList.remove('active'));
+  const panel = document.getElementById('tab-' + tab);
+  if (panel) panel.classList.add('active');
+  const bn = document.getElementById('bn-' + tab);
+  if (bn) bn.classList.add('active');
+  if (tab === 'chat') setTimeout(() => q('#chatTa').focus(), 200);
+}
+function focusChat() { switchTo('chat'); setTimeout(() => q('#chatTa').focus(), 200); }
+
+// ═══════════════════════════════════════════
+// CHAT
+// ═══════════════════════════════════════════
+function chatKey(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); } }
+function growTa(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 100) + 'px'; }
+function qs(text) { q('#chatTa').value = text; sendMsg(); }
+function newChat() { HISTORY = []; const f = q('#chatFeed'); f.innerHTML = ''; buildChatWelcome(); }
+
+function buildChatWelcome() {
+  q('#chatFeed').innerHTML = `<div class="chat-welcome" id="chatWelcome">
+    <div class="cw-orb"><div class="cw-orb-ring"></div><div class="cw-orb-ring2"></div><span style="font-size:30px">🧠</span></div>
+    <div class="cw-title">What would you like to <em>understand</em> today?</div>
+    <div class="cw-sub">Ask anything about human behaviour, persuasion, emotions, or relationships.</div>
+    <div class="cw-prompts">
+      <div class="cw-chip" onclick="qs('Why do people delay buying even when they are clearly interested?')">Why do people delay buying even when interested?</div>
+      <div class="cw-chip" onclick="qs('How do I detect if someone is being fake with me?')">How do I detect if someone is fake with me?</div>
+      <div class="cw-chip" onclick="qs('How can I influence people without forcing or pressuring them?')">How do I influence without pressure?</div>
+      <div class="cw-chip" onclick="qs('Why do relationships lose attraction and what can be done?')">Why do relationships lose their spark?</div>
+    </div>
+  </div>`;
+}
+
+async function sendMsg() {
+  if (BUSY) return;
+  if (!K) { openKeyModal(); return; }
+  const ta = q('#chatTa');
+  const txt = ta.value.trim();
+  if (!txt) return;
+  ta.value = ''; ta.style.height = 'auto';
+  const w = document.getElementById('chatWelcome');
+  if (w) w.remove();
+  addBubble('user', esc(txt));
+  HISTORY.push({ role: 'user', content: txt });
+  BUSY = true; q('#sendBtn').disabled = true;
+  showTypingInd();
+  try {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': K, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1000, system: buildSys(), messages: HISTORY })
+    });
+    const data = await r.json();
+    rmTyping();
+    if (data.error) {
+      const t = data.error.type || '';
+      let msg = 'Something went wrong. Please try again.';
+      if (t === 'authentication_error') { msg = 'API key is invalid. Tap the key icon to update it.'; K = ''; localStorage.removeItem('sag_key'); }
+      else if (t === 'exceeded_limit' || (data.error.message||'').includes('credit')) msg = 'You have reached your Anthropic usage limit. Visit console.anthropic.com to top up.';
+      else if (t === 'overloaded_error') msg = 'The server is busy right now. Try again in a moment.';
+      addBubble('ai', fmt(msg));
+    } else {
+      const reply = data.content?.[0]?.text || 'Something went wrong.';
+      HISTORY.push({ role: 'assistant', content: reply });
+      addBubble('ai', fmt(reply));
+      CHAT_COUNT++;
+      localStorage.setItem('chat_count', CHAT_COUNT);
+      q('#stat1').textContent = CHAT_COUNT;
+      if (CHAT_COUNT >= 5 && !BADGES.includes('Active Student')) { BADGES.push('Active Student'); saveBadges(); }
+    }
+  } catch (e) {
+    rmTyping();
+    addBubble('ai', fmt('Could not reach the server. Check your internet connection.'));
+  }
+  BUSY = false; q('#sendBtn').disabled = false;
+  switchTo('chat');
+}
+
+function addBubble(role, html) {
+  const feed = q('#chatFeed');
+  const d = document.createElement('div');
+  d.className = 'msg' + (role === 'user' ? ' user-msg' : '');
+  const ts = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const av = role === 'user' ? `<div class="msg-av usr">👤</div>` : `<div class="msg-av ai">🧠</div>`;
+  d.innerHTML = `${av}<div class="msg-content"><div class="bubble ${role === 'user' ? 'user-bubble' : 'ai-bubble'}">${html}</div><div class="msg-time">${ts}</div></div>`;
+  feed.appendChild(d);
+  feed.scrollTop = feed.scrollHeight;
+}
+function showTypingInd() {
+  const feed = q('#chatFeed');
+  const d = document.createElement('div');
+  d.className = 'typing-msg'; d.id = 'typingRow';
+  d.innerHTML = `<div class="msg-av ai">🧠</div><div class="typing-bub"><div class="td"></div><div class="td"></div><div class="td"></div></div>`;
+  feed.appendChild(d); feed.scrollTop = feed.scrollHeight;
+}
+function rmTyping() { const t = document.getElementById('typingRow'); if (t) t.remove(); }
+
+// Voice input
+function toggleVoice() {
+  if (!RECORDING) startVoice(); else stopVoice();
+}
+async function startVoice() {
+  if (!navigator.mediaDevices) { toast('Voice not supported on this browser', '🎤'); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    AUDIO_CHUNKS = [];
+    MEDIA_REC = new MediaRecorder(stream);
+    MEDIA_REC.ondataavailable = e => AUDIO_CHUNKS.push(e.data);
+    MEDIA_REC.onstop = async () => {
+      stream.getTracks().forEach(t => t.stop());
+      toast('Voice recorded — type your question and send', '🎤');
+    };
+    MEDIA_REC.start();
+    RECORDING = true;
+    q('#micBtn').classList.add('recording');
+    toast('Recording… tap mic again to stop', '🔴');
+  } catch { toast('Microphone access denied', '🎤'); }
+}
+function stopVoice() {
+  if (MEDIA_REC) MEDIA_REC.stop();
+  RECORDING = false;
+  q('#micBtn').classList.remove('recording');
+}
+
+// ═══════════════════════════════════════════
+// BEHAVIOR DECODER
+// ═══════════════════════════════════════════
+function fillAndDecode(txt) {
+  q('#decoderTa').value = txt;
+  switchTo('tools');
+  setSubTab('decoder');
+  setTimeout(runDecoder, 200);
+}
+
+async function runDecoder() {
+  if (BUSY) return;
+  if (!K) { openKeyModal(); return; }
+  const txt = q('#decoderTa').value.trim();
+  if (!txt) { toast('Describe a situation first', '⚠️'); return; }
+  const btn = q('.decode-btn');
+  btn.innerHTML = `<div style="width:16px;height:16px;border:2px solid var(--bg);border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite"></div> Analysing…`;
+  btn.disabled = true; BUSY = true;
+  const sys = `You are Ask Sagacious — a psychology analyst. Analyse the user's situation in three precise sections. Label each exactly as shown:
+
+SURFACE
+What anyone can see on the surface — visible behaviour, stated facts. 2-3 sentences.
+
+HIDDEN
+The psychological reality underneath. Hidden motives, emotional drivers, subconscious patterns, defense mechanisms. Reference specific psychological principles where relevant (e.g. cognitive dissonance, self-handicap defense, emotional shutdown). 3-4 sentences.
+
+STRATEGY
+Two or three practical, ethical steps the user can take next, grounded in psychology. Be specific and actionable. Reference pre-reaction techniques, framing, or positioning where appropriate.
+
+Write in calm, intelligent mentor prose. No bullet walls.`;
+  try {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': K, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 700, system: sys, messages: [{ role: 'user', content: txt }] })
+    });
+    const data = await r.json();
+    if (data.error) throw new Error(data.error.message);
+    renderDecoderRes(data.content[0].text);
+    if (!BADGES.includes('Decoder Pro')) { BADGES.push('Decoder Pro'); saveBadges(); renderBadges(); q('#stat3').textContent = BADGES.length; }
+  } catch (e) {
+    q('#decoderResult').innerHTML = `<div style="background:rgba(224,75,75,0.08);border:1px solid rgba(224,75,75,0.2);border-radius:14px;padding:14px;font-size:13px;color:var(--danger);">Error: ${esc(e.message)}</div>`;
+    q('#decoderResult').classList.remove('hidden');
+  }
+  btn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px"><path d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/></svg> Decode This Situation`;
+  btn.disabled = false; BUSY = false;
+}
+
+function renderDecoderRes(text) {
+  const surfM = text.match(/SURFACE[\s\S]*?\n([\s\S]*?)(?=\n*HIDDEN|$)/i);
+  const hidM = text.match(/HIDDEN[\s\S]*?\n([\s\S]*?)(?=\n*STRATEGY|$)/i);
+  const strM = text.match(/STRATEGY[\s\S]*?\n([\s\S]*?)$/i);
+  const surf = surfM ? surfM[1].trim() : text;
+  const hid = hidM ? hidM[1].trim() : '';
+  const str = strM ? strM[1].trim() : '';
+  const res = q('#decoderResult');
+  res.innerHTML = `<div class="decoder-result">
+    <div class="dr-layer"><div class="dr-layer-title"><div class="dr-num n1">1</div><div class="dr-lname n1">Visible Surface</div></div><div class="dr-text">${fmt(surf)}</div></div>
+    ${hid ? `<div class="dr-layer"><div class="dr-layer-title"><div class="dr-num n2">2</div><div class="dr-lname n2">Hidden Psychology</div></div><div class="dr-text">${fmt(hid)}</div></div>` : ''}
+    ${str ? `<div class="dr-layer"><div class="dr-layer-title"><div class="dr-num n3">3</div><div class="dr-lname n3">Your Strategy</div></div><div class="dr-text">${fmt(str)}</div></div>` : ''}
+  </div>`;
+  res.classList.remove('hidden');
+  res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// Sub-tabs
+function setSubTab(id, el) {
+  ['decoder', 'simulations', 'quiz'].forEach(t => {
+    const panel = document.getElementById('panel-' + t);
+    if (panel) panel.classList.toggle('hidden', t !== id);
+  });
+  document.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
+  if (el) el.classList.add('active');
+  else {
+    const btns = document.querySelectorAll('.sub-tab');
+    const map = { decoder: 0, simulations: 1, quiz: 2 };
+    if (btns[map[id]]) btns[map[id]].classList.add('active');
+  }
+  q('#toolsScroll').scrollTop = 0;
+}
+
+// ═══════════════════════════════════════════
+// SIMULATIONS
+// ═══════════════════════════════════════════
+const SIMS = [
+  { icon: '💼', bg: 'rgba(0,195,215,0.1)', title: 'Sales Objection', cat: 'Influence Mode', diff: 'Intermediate', desc: 'A prospect says "I need to think about it." Navigate the objection using psychology without pressure.', turns: [
+    { role: 'scenario', text: 'You are speaking with a potential client. You have just presented your offer. They respond:' },
+    { role: 'prospect', text: '"Look, it sounds interesting but I really do need to think about it. Maybe next month."' },
+  ], opts: [
+    ['Understood, take all the time you need. I\'ll follow up next month.', 30],
+    ['What specifically would you need to think about? I might be able to answer that now.', 70],
+    ['That\'s completely fine. Most of my best clients said the same thing before they started. What\'s the one thing that would make this an easy yes?', 90],
+    ['Let me be honest — next month rarely comes. What\'s actually holding you back?', 50],
+  ]},
+  { icon: '❤️', bg: 'rgba(240,165,0,0.08)', title: 'Relationship Tension', cat: 'Behavior Analysis', diff: 'Advanced', desc: 'Someone you care about is pulling away. Apply psychological principles to understand and respond.', turns: [
+    { role: 'scenario', text: 'Someone you have been emotionally close to has become distant. You try to talk about it.' },
+    { role: 'them', text: '"I\'m fine. I just have a lot going on. I don\'t really want to talk about it right now."' },
+  ], opts: [
+    ['You seem distant and I need to understand what\'s happening between us.', 35],
+    ['I hear you. Take the space you need. I\'ll be here when you\'re ready.', 75],
+    ['I understand. I won\'t push. But I want you to know — whatever it is, I\'m not going anywhere.', 88],
+    ['Is it something I did? Just tell me so I can fix it.', 40],
+  ]},
+  { icon: '🤝', bg: 'rgba(0,180,100,0.1)', title: 'Manipulation Detection', cat: 'Behavior Analysis', diff: 'Beginner', desc: 'Identify the manipulation pattern in a social scenario and choose the psychologically sound response.', turns: [
+    { role: 'scenario', text: 'A colleague at work regularly asks you for favours, then later takes credit for work you helped with. Today they need help again.' },
+    { role: 'colleague', text: '"I know you\'re busy but you\'re the only one I can trust with this. I\'d do the same for you. You always come through."' },
+  ], opts: [
+    ['Of course, happy to help anytime.', 20],
+    ['I can help this once but let\'s be clear about credit — this work needs to have both our names on it.', 85],
+    ['I\'ve noticed a pattern. Let\'s talk about how we actually collaborate going forward.', 90],
+    ['I\'m too busy right now. Maybe ask someone else.', 45],
+  ]},
+];
+
+function renderSimPanel() {
+  const panel = q('#panel-simulations');
+  panel.innerHTML = SIMS.map((s, i) => `
+    <div class="sim-card" onclick="startSim(${i})">
+      <div class="sc-head">
+        <div class="sc-icon" style="background:${s.bg}">${s.icon}</div>
+        <div><div class="sc-title">${s.title}</div><div class="sc-cat">${s.cat}</div></div>
+      </div>
+      <div class="sc-desc">${s.desc}</div>
+      <div class="difficulty-tag">🎯 ${s.diff}</div>
+    </div>
+  `).join('');
+}
+
+function startSim(idx) {
+  SIM_STATE = { idx, turn: 0, score: 0, maxTurns: 3, done: false };
+  const sim = SIMS[idx];
+  const container = q('#simActive');
+  container.classList.remove('hidden');
+  q('#toolsScroll').style.display = 'none';
+  renderSimTurn(sim);
+}
+
+function renderSimTurn(sim) {
+  const container = q('#simActive');
+  const state = SIM_STATE;
+  if (state.done) { renderSimResult(sim); return; }
+
+  let msgs = '';
+  sim.turns.forEach(t => {
+    if (t.role === 'scenario') {
+      msgs += `<div style="background:rgba(0,195,215,0.06);border:1px solid rgba(0,195,215,0.12);border-radius:12px;padding:12px 14px;font-size:12.5px;color:var(--paper2);line-height:1.7;font-style:italic;">${esc(t.text)}</div>`;
+    } else {
+      msgs += `<div class="msg"><div class="msg-av ai" style="background:rgba(240,165,0,0.1);">👤</div><div class="msg-content"><div class="bubble ai-bubble" style="border-color:rgba(240,165,0,0.15);">${esc(t.text)}</div></div></div>`;
+    }
+  });
+
+  const opts = sim.opts.map((o, i) =>
+    `<button class="sim-opt-btn" onclick="pickSimOpt(${i})">${esc(o[0])}</button>`
+  ).join('');
+
+  container.innerHTML = `<div class="sim-topbar">
+    <button class="sim-back" onclick="closeSim()">←</button>
+    <div style="font-size:13px;font-weight:600;color:var(--white);flex:1">${sim.title}</div>
+    <div class="sim-score-num">Score: ${state.score}</div>
+  </div>
+  <div class="sim-msgs" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;">${msgs}</div>
+  <div class="sim-opts">${opts}</div>`;
+}
+
+function pickSimOpt(idx) {
+  const sim = SIMS[SIM_STATE.idx];
+  const score = sim.opts[idx][1];
+  SIM_STATE.score = Math.round((SIM_STATE.score + score) / 2);
+  SIM_STATE.done = true;
+  renderSimResult(sim, sim.opts[idx][0], score);
+}
+
+function renderSimResult(sim, chosen, score) {
+  const total = SIM_STATE.score;
+  const grade = total >= 80 ? '🌟 Excellent' : total >= 60 ? '✅ Good' : '🔄 Keep Practising';
+  const feedback = total >= 80
+    ? 'You demonstrated strong psychological awareness. You avoided pressure and created psychological safety, which is a Pre-Reaction approach at its best.'
+    : total >= 60
+    ? 'Good instinct. You chose a constructive path. With more practice applying the three-layer framework, you will see results sharpen.'
+    : 'This situation rewards patience over pressure. The best response creates space for the other person rather than pushing them. Try again with this in mind.';
+
+  const container = q('#simActive');
+  container.innerHTML = `<div class="sim-topbar">
+    <button class="sim-back" onclick="closeSim()">← Try Another</button>
+    <div style="font-size:13px;font-weight:600;color:var(--white);flex:1">${sim.title}</div>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:16px;">
+    <div class="sim-result-card">
+      <div class="sim-score-big">${total}</div>
+      <div class="sim-score-label">Influence Score</div>
+      <div style="font-size:15px;font-weight:600;color:var(--paper);margin-bottom:6px;">${grade}</div>
+      <div class="sim-feedback">${feedback}</div>
+      <div style="margin-top:14px;padding:12px 14px;background:rgba(0,195,215,0.06);border-radius:11px;border:1px solid rgba(0,195,215,0.12);">
+        <div style="font-size:10.5px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;">You chose</div>
+        <div style="font-size:12.5px;color:var(--paper2);line-height:1.7;">"${chosen ? esc(chosen) : '—'}"</div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+        <button onclick="qs('Explain why response scoring ${total} in the ${sim.title} simulation is the best psychological approach')" style="padding:10px 16px;background:var(--teal-glow);border:1px solid rgba(0,195,215,0.2);border-radius:10px;color:var(--teal);font-size:12.5px;font-weight:600;cursor:pointer;font-family:var(--font-body);">Ask Sagacious Why</button>
+        <button onclick="startSim(${SIM_STATE.idx})" style="padding:10px 16px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--muted);font-size:12.5px;cursor:pointer;font-family:var(--font-body);">Replay</button>
+      </div>
+    </div>
+  </div>`;
+  if (!BADGES.includes('First Simulation')) { BADGES.push('First Simulation'); saveBadges(); renderBadges(); q('#stat3').textContent = BADGES.length; }
+}
+
+function closeSim() {
+  q('#simActive').classList.add('hidden');
+  q('#toolsScroll').style.display = '';
+  SIM_STATE = null;
+}
+
+// ═══════════════════════════════════════════
+// QUIZ
+// ═══════════════════════════════════════════
+const QZS = [
+  { q: 'When someone disagrees with you, your first move is to…', opts: ['Stand your ground and explain your reasoning','Ask what specifically concerns them','Look for what is true in their view','Step back and observe before responding'] },
+  { q: 'In a group, you tend to…', opts: ['Watch quietly before engaging','Lead the conversation naturally','Focus on one meaningful connection','Mirror the energy of the group'] },
+  { q: 'A friend says they are fine but you can feel they are not. You…', opts: ['Take them at their word','Create space without directly asking','Ask them directly','Say nothing but stay close'] },
+  { q: 'What you believe matters most in influence is…', opts: ['Timing and emotional context','Logic and strong arguments','Consistency over time','Genuine empathy and listening'] },
+  { q: 'When you feel a strong emotion you…', opts: ['React immediately and deal with it','Observe it before responding','Push it down and move forward','Express it to someone you trust'] },
+  { q: 'Your strongest personal quality is…', opts: ['Reading people\'s real intentions','Knowing what to say and when','Understanding your own emotional patterns','Building trust that lasts'] },
+  { q: 'Before a difficult conversation you…', opts: ['Just go in and say what you feel','Plan every possible scenario','Try to calm yourself first','Think about how the other person is feeling'] },
+];
+const QZ_PROFILES = [
+  { name: 'Subtle Persuader', icon: '🎯', desc: 'You have a natural gift for positioning. You understand that real influence is invisible — the outcome feels like the other person\'s idea. Strategic, patient, always a step ahead.', chips: ['Strategic', 'Precise', 'Patient', 'Calculated'] },
+  { name: 'Behavior Decoder', icon: '🔍', desc: 'You read between the lines with unusual accuracy. Where others see behaviour, you see psychology. You notice what others overlook — and this gives you a rare edge.', chips: ['Perceptive', 'Analytical', 'Intuitive', 'Observant'] },
+  { name: 'Emotional Strategist', icon: '💡', desc: 'You navigate emotional landscapes intelligently and ethically. You understand that feelings are the real decision-makers — and you know how to work with them, not against them.', chips: ['Empathetic', 'Adaptive', 'Self-aware', 'Warm'] },
+  { name: 'Social Navigator', icon: '🌐', desc: 'You build trust naturally. You understand unspoken social contracts and move through them with grace and presence. People gravitate to you because you make them feel seen.', chips: ['Connected', 'Trustworthy', 'Diplomatic', 'Loyal'] },
+];
+
+function renderQuizPanel() {
+  q('#panel-quiz').innerHTML = `<div class="quiz-intro-view">
+    <div class="qi-icon">🧠</div>
+    <div class="qi-title">Discover Your Profile</div>
+    <div class="qi-desc">7 questions. Uncover your dominant psychological influence archetype.</div>
+    <button class="quiz-start-btn" onclick="startQuiz()">Begin Assessment</button>
+  </div>`;
+}
+
+function startQuiz() { QZ_IDX = 0; QZ_ANS = []; renderQzQ(); }
+
+function renderQzQ() {
+  const qz = QZS[QZ_IDX];
+  const pct = (QZ_IDX / QZS.length) * 100;
+  q('#panel-quiz').innerHTML = `<div class="quiz-active-view" style="padding:0;animation:fadeUp .3s ease both">
+    <div class="qz-prog-bar"><div class="qz-prog-fill" style="width:${pct}%"></div></div>
+    <div style="padding:16px 20px 0">
+      <div class="qz-meta">Question ${QZ_IDX + 1} of ${QZS.length}</div>
+      <div class="qz-q" style="margin:10px 0 16px">${qz.q}</div>
+      <div class="qz-opts">${qz.opts.map((o, i) =>
+        `<button class="qz-opt" onclick="pickQz(${i},this)">${esc(o)}</button>`
+      ).join('')}</div>
+    </div>
+  </div>`;
+}
+
+function pickQz(i, el) {
+  document.querySelectorAll('.qz-opt').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+  QZ_ANS.push(i);
+  setTimeout(() => { QZ_IDX++; if (QZ_IDX < QZS.length) renderQzQ(); else showQzResult(); }, 380);
+}
+
+function showQzResult() {
+  const counts = [0,0,0,0];
+  QZ_ANS.forEach(a => counts[a % 4]++);
+  const top = counts.indexOf(Math.max(...counts));
+  const r = QZ_PROFILES[top];
+  PROFILE = { name: r.name, icon: r.icon, desc: r.desc, chips: r.chips };
+  localStorage.setItem('sag_profile', JSON.stringify(PROFILE));
+  if (!BADGES.includes('Self Aware')) { BADGES.push('Self Aware'); saveBadges(); renderBadges(); q('#stat3').textContent = BADGES.length; }
+  renderProfile();
+  q('#panel-quiz').innerHTML = `<div class="quiz-result-view" style="padding:0 20px">
+    <div class="qrv-icon">${r.icon}</div>
+    <div class="qrv-badge">Your Influence Profile</div>
+    <div class="qrv-name">${r.name}</div>
+    <div class="qrv-desc">${r.desc}</div>
+    <div class="qrv-chips">${r.chips.map(c=>`<span class="qrv-chip">${c}</span>`).join('')}</div>
+    <div class="qrv-btns">
+      <button class="qrv-btn qrv-btn-p" onclick="qs('I just completed the self-assessment. I am a ${r.name}. What does this mean practically for how I should use psychology in my everyday life?');switchTo(\'chat\')">Ask Sagacious</button>
+      <button class="qrv-btn qrv-btn-s" onclick="startQuiz()">Retake</button>
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════
+// LIBRARY
+// ═══════════════════════════════════════════
+const LIB_ITEMS = [
+  { cat: 'Framework', bg: 'rgba(0,195,215,0.1)', icon: '🧠', title: 'Pre-Reaction Psychology', tags: ['Pre-Reaction', 'Influence', 'Framework'], preview: 'Traditional persuasion tries to overcome resistance. Pre-Reaction Psychology eliminates resistance before it forms, by shaping emotional context and expectations ahead of the moment.', body: 'The five pre-reaction conditions: emotional priming, expectation framing, power dynamic positioning, subconscious signal seeding, and resistance prevention. Applied in marketing, relationships, negotiation, and personal development.' },
+  { cat: 'Brain Seduction 2.0', bg: 'rgba(0,100,200,0.1)', icon: '🎯', title: 'The Three-Option Rule', tags: ['Persuasion', 'Buyer Psychology', 'Sales'], preview: 'One option feels like pressure. Two creates a dilemma. Three activates the psychology of preference — the brain experiences it as autonomous choice.', body: 'Structure every offer, request, or decision as three options. The option you want them to choose should be positioned in the middle — it will be selected most often.' },
+  { cat: 'Fake Life Detector', bg: 'rgba(180,50,50,0.08)', icon: '🔍', title: 'The 5 Defense Mechanisms', tags: ['Behavior', 'Detection', 'Relationships'], preview: 'When people feel threatened, they activate psychological defense mechanisms that can look like honesty but function as armor.', body: 'Denial, Blame Aversion, Blame-Shifting/Projection, Emotional Shutdown, and Sacred Formation. Once you recognise these, you cannot unsee them — and you cannot be manipulated by someone you can read.' },
+  { cat: 'Play With Emotions', bg: 'rgba(240,165,0,0.08)', icon: '💔', title: '5 Stages of Emotional Hooking', tags: ['Relationships', 'Attraction', 'Emotional Intelligence'], preview: 'Emotional attachment is not random. It follows a predictable five-stage sequence — and each stage can be navigated intentionally.', body: 'Stage 1: Physical Admiration + Cross Hooking. Stage 2: Deep Communication. Stage 3: Build on what they love. Stage 4: Emotional Prank — first to start AND end. Stage 5: Untraceable Emotional Wiring.' },
+  { cat: 'Subtle Buyer Psychology', bg: 'rgba(0,195,100,0.08)', icon: '💼', title: 'Loss Aversion in Sales', tags: ['Sales', 'Buyer Psychology', 'Marketing'], preview: 'People feel the pain of losing something roughly twice as intensely as they feel the pleasure of gaining the equivalent. This asymmetry is one of the most powerful levers in marketing.', body: 'Frame offers in terms of what the buyer stands to lose by not acting, not what they stand to gain by acting. The gap between the current painful state and the desired outcome is more motivating than the destination alone.' },
+  { cat: 'Pre-Reaction Psychology', bg: 'rgba(0,195,215,0.08)', icon: '⚡', title: 'Emotional Priming', tags: ['Pre-Reaction', 'Communication', 'Psychology'], preview: 'Before your key message arrives, something always prepares the emotional environment that receives it. That preparation determines the reaction.', body: 'Priming is not manipulation — it is designing the emotional context of your communication. Ask: what is the emotional state of my audience right before my message lands? Then calibrate that state intentionally.' },
+];
+
+let LIB_FILTERED = [...LIB_ITEMS];
+let LIB_EXPANDED = new Set();
+
+function renderLib() {
+  const cards = q('#libCards');
+  cards.innerHTML = LIB_FILTERED.map((item, i) => `
+    <div class="lib-card" onclick="toggleLib(${i})" id="lc${i}">
+      <div class="lib-card-top">
+        <div class="lct-icon" style="background:${item.bg}">${item.icon}</div>
+        <div class="lct-meta"><div class="lct-cat">${item.cat}</div><div class="lct-title">${item.title}</div></div>
+      </div>
+      <div class="lib-card-body">
+        <div class="lcb-preview">${item.preview}</div>
+        ${LIB_EXPANDED.has(i) ? `<div style="font-size:12.5px;color:var(--paper2);line-height:1.75;margin-bottom:10px;padding-top:8px;border-top:1px solid var(--border);">${item.body}</div>` : ''}
+        <div class="lcb-tags">${item.tags.map(t=>`<span class="lcb-tag">${t}</span>`).join('')}</div>
+        <div style="font-size:11px;color:var(--teal);margin-top:10px;font-weight:600;">${LIB_EXPANDED.has(i) ? 'Show less ▴' : 'Read more ▾'}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleLib(i) { LIB_EXPANDED.has(i) ? LIB_EXPANDED.delete(i) : LIB_EXPANDED.add(i); renderLib(); }
+function filterLib(v) { LIB_FILTERED = v ? LIB_ITEMS.filter(l => (l.title + l.cat + l.tags.join('')).toLowerCase().includes(v.toLowerCase())) : [...LIB_ITEMS]; LIB_EXPANDED.clear(); renderLib(); }
+function openInsight(i) {
+  const item = LIB_ITEMS[i];
+  q('#insightModalBody').innerHTML = `
+    <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--teal);margin-bottom:10px;">${item.cat}</div>
+    <div style="font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--white);margin-bottom:14px;line-height:1.3;">${item.title}</div>
+    <div style="font-size:13.5px;color:var(--paper2);line-height:1.8;margin-bottom:16px;">${item.preview}</div>
+    <div style="background:var(--teal-glow);border-left:3px solid var(--teal);padding:13px 15px;border-radius:0 10px 10px 0;font-size:13px;color:var(--paper);line-height:1.75;margin-bottom:18px;">${item.body}</div>
+    <button onclick="qs('Tell me more about ${item.title} and how I can apply it today');closeModal('insightOverlay');switchTo('chat')" style="width:100%;padding:14px;background:linear-gradient(135deg,#006B80,var(--teal));border:none;border-radius:14px;color:var(--bg);font-family:var(--font-body);font-size:14px;font-weight:700;cursor:pointer;">Go Deeper with Sagacious</button>`;
+  document.getElementById('insightOverlay').classList.add('open');
+  document.getElementById('insightOverlay').onclick = e => { if (e.target === document.getElementById('insightOverlay')) closeModal('insightOverlay'); };
+}
+
+// ═══════════════════════════════════════════
+// JOURNEYS
+// ═══════════════════════════════════════════
+function startJourney(id) {
+  const journeys = {
+    'pre-reaction': 'I want to start the Pre-Reaction Mastery journey. Begin with Day 1, Lesson 1. Teach me the foundational concept of Pre-Reaction Psychology — what it is, why it matters, one story that illustrates it, the core psychological principle behind it, one practical action I can take today, and one reflection question.',
+    'influence': 'I want to start the 7-Day Influence Mastery journey. Begin with Day 1, Lesson 1. Teach me the first foundational principle of ethical influence — with a story, the psychological mechanism, one practical application, and one reflection question.',
+    'behavior': 'I want to start the 5-Day Behavior Decoder journey. Begin with Day 1, Lesson 1. Teach me how to recognise the first major pattern of hidden behaviour and masked intention — with a real story, the psychological principle, and practical steps.',
+  };
+  const prompt = journeys[id] || 'Tell me about the available learning journeys.';
+  qs(prompt);
+  switchTo('chat');
+}
+
+// ═══════════════════════════════════════════
+// MODALS
+// ═══════════════════════════════════════════
+function openKeyModal() {
+  document.getElementById('keyOverlay').classList.add('open');
+  setTimeout(() => q('#keyInp').focus(), 300);
+}
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+document.getElementById('keyOverlay').addEventListener('click', e => { if (e.target === document.getElementById('keyOverlay')) closeModal('keyOverlay'); });
+document.getElementById('modeOverlay').addEventListener('click', e => { if (e.target === document.getElementById('modeOverlay')) closeModal('modeOverlay'); });
+q('#keyInp').addEventListener('keydown', e => { if (e.key === 'Enter') saveKey(); });
+
+function saveKey() {
+  const v = q('#keyInp').value.trim();
+  const err = q('#keyErr');
+  if (!v || !v.startsWith('sk-')) { err.textContent = 'Key must start with sk- ...'; return; }
+  K = v; localStorage.setItem('sag_key', v); err.textContent = '';
+  closeModal('keyOverlay');
+  toast('API key saved — Ask Sagacious is ready', '✅');
+}
+
+function openModeModal() {
+  renderModeUI();
+  document.getElementById('modeOverlay').classList.add('open');
+}
+function setMode(m) {
+  MODE = m; localStorage.setItem('sag_mode', m);
+  renderModeUI(); closeModal('modeOverlay');
+  toast('Mode switched to ' + { influence: 'Influence', behavior: 'Behavior Analysis', selfmastery: 'Self Mastery' }[m], '🔄');
+}
+
+// Premium / Coupon
+function applyCoupon() {
+  const v = q('#couponInp').value.trim().toUpperCase();
+  if (v === 'TEHILLAINNER100') {
+    PREMIUM = true; localStorage.setItem('premium', '1');
+    q('#couponSuccess').classList.remove('hidden');
+    if (!BADGES.includes('Inner Circle')) { BADGES.push('Inner Circle'); saveBadges(); renderBadges(); }
+    toast('Inner circle access unlocked 🎉', '⭐');
+  } else {
+    toast('Invalid coupon code', '❌');
+  }
+}
+function checkCoupon(v) { if (v.toUpperCase() === 'TEHILLAINNER100') applyCoupon(); }
+function unlockPremium() {
+  if (PREMIUM) { toast('You already have premium access!', '⭐'); return; }
+  toast('Redirecting to payment... (integrate payment gateway here)', '💳');
+}
+
+function clearHistory() { HISTORY = []; newChat(); toast('Conversation history cleared', '🗑️'); }
+function shareProfile() {
+  const p = PROFILE ? PROFILE.name : 'Subtle Persuader';
+  const text = `Just discovered I am a "${p}" on Ask Sagacious — a digital psychology mentor. Understanding people has never felt this clear. @STahilla65020 #AskSagacious #Psychology`;
+  const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+  window.open(url, '_blank');
+}
+
+// ═══════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════
+let _toastT;
+function toast(msg, icon) {
+  clearTimeout(_toastT);
+  q('#toastMsg').textContent = msg;
+  q('#toastIcon').textContent = icon || '✓';
+  const t = q('#toast');
+  t.classList.add('show');
+  _toastT = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ═══════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════
+function q(sel) { return document.querySelector(sel); }
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function fmt(t) {
+  return esc(t)
+    .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g,'<em>$1</em>')
+    .replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>');
+}
+function saveBadges() { localStorage.setItem('badges', JSON.stringify(BADGES)); }
+</script>
+</body>
+</html>
